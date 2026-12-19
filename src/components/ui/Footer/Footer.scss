@@ -1,0 +1,195 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.footer {
+    background-color: var(--color-secondary);
+    padding-top: $spacing-8;
+
+    &__container {
+        position: relative;
+        padding-bottom: $spacing-4;
+    }
+
+    &__grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__column {
+        width: 100%;
+        min-width: 0;
+        padding: 0 0.5rem;
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        &__grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+    }
+}
+
+.accordion-block {
+    border-top: 1px solid rgba(0, 0, 0, 0.09);
+    background-color: transparent;
+
+    &__header {
+        width: 100%;
+        padding: 0.75rem;
+        display: flex;
+        align-items: center;
+        font-weight: $font-weight-medium;
+        font-family: $font-heading;
+        text-align: left;
+        border: none;
+        outline: 0;
+        background-color: transparent;
+
+        .label {
+            font-size: $font-size-lg;
+            flex-grow: 1;
+            flex-wrap: wrap;
+        }
+
+        .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+    }
+
+    &__body {
+        padding: 0.75rem;
+        display: none;
+    }
+
+    &.active {
+        .accordion-block__body {
+            display: block;
+        }
+
+        .accordion-block__header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+        }
+
+        .accordion-block-mobile .icon {
+            transform: rotate(90deg);
+        }
+    }
+
+    .accordion-block-mobile {
+        display: flex;
+        cursor: pointer;
+    }
+
+    .accordion-block-desktop {
+        display: none;
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        border-top: 0;
+
+        &__body {
+            display: block;
+        }
+
+        .accordion-block-mobile {
+            display: none;
+        }
+
+        .accordion-block-desktop {
+            display: block;
+        }
+    }
+}
+
+.brand-info {
+    position: relative;
+    font-size: $font-size-sm;
+    padding-bottom: $spacing-4;
+
+    &__logo {
+        margin: 0 0 $spacing-4 0;
+        max-width: 250px;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    &__label {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-medium;
+        font-family: $font-heading;
+        margin-bottom: $spacing-2;
+    }
+
+    &__text {
+        font-size: $font-size-sm;
+        margin-bottom: $spacing-2;
+    }
+
+    &__group {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: $spacing-4;
+    }
+
+    &__icon {
+        width: 2rem;
+        height: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        border-radius: 0.25rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+
+        svg {
+            color: $color-text-muted;
+        }
+    }
+
+    &__content {
+        word-break: break-word;
+    }
+}
+
+.footer-menu {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    &__item {
+        font-size: $font-size-sm;
+        padding: $spacing-2 0;
+    }
+}
+
+.copy-right {
+    display: block;
+    font-size: $font-size-sm;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    padding: $spacing-3 0;
+
+
+    &__container {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    &__left,
+    &__right {
+        padding: $spacing-2 0;
+    }
+}

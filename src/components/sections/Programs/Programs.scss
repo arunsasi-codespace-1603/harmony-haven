@@ -1,0 +1,76 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.support-programs {
+    padding: $spacing-8 0;
+
+    &__layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    &__intro {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 768px;
+
+    }
+
+    &__title {
+        margin-bottom: $spacing-4;
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-medium;
+        line-height: 1.15;
+        color: $color-text;
+    }
+
+    &__desc {
+        margin-bottom: $spacing-6;
+        color: $color-text-muted;
+        font-size: $font-size-base;
+        line-height: $line-height-body;
+    }
+
+    &__image {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        margin-top: $spacing-4;
+        overflow: hidden;
+        border-radius: 12px;
+        aspect-ratio: auto;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: $spacing-4;
+        min-width: 0;
+        align-items: stretch;
+    }
+
+    @media (min-width: $breakpoint-tablet) {
+        &__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        padding: calc($spacing-8 * 1.25) 0;
+
+        &__grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+}

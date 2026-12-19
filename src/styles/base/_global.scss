@@ -1,0 +1,35 @@
+@use "../abstracts/variables" as v;
+
+body {
+    // background-color: v.$color-background;
+    color: v.$color-text;
+    font-family: v.$font-body;
+    font-size: v.$font-size-base;
+}
+
+::selection {
+    background-color: v.$color-secondary;
+    color: v.$color-text;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid v.$color-primary;
+    outline-offset: 3px;
+}
+
+section {
+    position: relative;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}

@@ -1,0 +1,84 @@
+@use "../../styles/abstracts/variables" as *;
+
+.section-heading {
+    padding-block: $spacing-8;
+    border-top: 1px solid $color-mist-grey;
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-6;
+    }
+
+    &__caption,
+    &__content {
+        min-width: 0;
+    }
+
+    @media (min-width: $breakpoint-tablet) {
+        &__container {
+            flex-direction: row;
+            align-items: flex-start;
+        }
+
+        &__caption {
+            flex: 0 0 40%;
+        }
+
+        &__content {
+            flex: 1;
+        }
+    }
+}
+
+.main-title {
+    margin-bottom: $spacing-4;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-medium;
+    line-height: 1.15;
+    color: $color-text;
+}
+
+.tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-2;
+    margin-block: $spacing-2;
+    padding: $spacing-1;
+    border-radius: 0.25rem;
+
+    &__icon {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border: 2px solid $color-white;
+        border-radius: 50%;
+        background-color: $color-success;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &__label {
+        color: $color-success;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+    }
+}
+
+.service-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-2;
+
+    @media (min-width: $breakpoint-tablet) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    &__grid {
+        min-width: 0;
+    }
+}
+
+.services-card {
+    height: 100%;
+    border: 1px solid $color-primary;
+}

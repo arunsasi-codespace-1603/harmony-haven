@@ -1,0 +1,29 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.intro-about {
+    &__content {
+        max-width: 1020px;
+    }
+
+    &__title {
+        margin-bottom: $spacing-4;
+        font-size: $font-size-3xl;
+        font-weight: normal;
+        line-height: $line-height-heading
+    }
+
+    &__desc {
+        color: $color-text-muted;
+        font-size: $font-size-lg;
+        line-height: $line-height-body;
+    }
+
+    @media (min-width: $breakpoint-tablet) {
+        padding: $spacing-8 0;
+
+        &__title {
+            font-size: $font-size-4xl;
+        }
+    }
+}

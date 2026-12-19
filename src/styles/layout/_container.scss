@@ -1,0 +1,24 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.container {
+    width: min(calc(100% - 64px),
+            $container-max-width );
+    margin-inline: auto;
+}
+
+@media (max-width: $breakpoint-tablet) {
+    .container {
+        width: calc(100% - 48px);
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .container {
+        width: calc(100% - 32px);
+    }
+}
+
+.container-fluid {
+    @include container-fluid;
+}

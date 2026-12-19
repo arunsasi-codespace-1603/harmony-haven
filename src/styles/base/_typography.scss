@@ -1,0 +1,41 @@
+@use "../abstracts/variables" as v;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: v.$font-heading;
+    font-weight: v.$font-weight-bold;
+    line-height: 1.2;
+    color: v.$color-text;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.055em;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    font-family: v.$font-body;
+    font-size: v.$font-size-base;
+    line-height: 1.7;
+}
+
+small {
+    font-size: v.$font-size-sm;
+}
+
+.text-muted {
+    color: v.$color-text-muted;
+}

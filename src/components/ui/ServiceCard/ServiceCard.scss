@@ -1,0 +1,94 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+// Individual service card
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-width: 0;
+    border: 1px solid $color-mist-grey;
+    border-radius: 0.5rem;
+    min-height: 220px;
+    padding: $spacing-4;
+    transition: all 0.3s ease-in-out;
+
+    // Card heading
+    &__heading {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-3;
+        color: $color-text;
+        width: 100%;
+    }
+
+    // Icon container
+    &__icon {
+        display: grid;
+        flex: 0 0 64px;
+        width: 64px;
+        height: 64px;
+        place-items: center;
+        border-radius: 0.25rem;
+        background-color: $color-pale-sage;
+        color: $color-text;
+        flex: none;
+
+        svg {
+            color: var(--color-primary);
+        }
+    }
+
+    // Service title
+    &__title {
+        margin: 0;
+        font-family: $font-heading;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-medium;
+        line-height: 1.4;
+        color: $color-text;
+        margin-bottom: $spacing-3;
+    }
+
+    &__subtitle {
+        margin: $spacing-2 0;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        line-height: 1.4;
+        color: $color-text-muted;
+        text-transform: uppercase;
+    }
+
+    &__content {
+        flex-wrap: wrap;
+        flex-grow: 1;
+        word-wrap: break-word;
+    }
+
+    // Description
+    &__desc {
+        margin-bottom: $spacing-3;
+        color: var(--color-primary);
+        font-size: $font-size-base;
+        line-height: $line-height-body;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        line-clamp: 3;
+    }
+
+    &__link {
+        font-size: $font-size-lg;
+        color: var(--color-primary);
+    }
+
+    &:hover {
+        border: 1px solid $color-border-strong;
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        padding: $spacing-6;
+    }
+}

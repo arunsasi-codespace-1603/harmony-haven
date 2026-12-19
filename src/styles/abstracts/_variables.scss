@@ -1,0 +1,180 @@
+/* ========================================
+   HARMONY HAVEN FOUNDATION
+   Design Tokens — SCSS Variables
+======================================== */
+
+:root {
+   /* Brand Colors */
+   --color-primary: #263D30;
+   --color-secondary: #879780;
+   --color-accent: #B39A70;
+
+   /* Backgrounds */
+   --color-bg: #F8F7F2;
+   --color-surface: #FFFFFF;
+   --color-surface-soft: #E8EDE4;
+
+   /* Text */
+   --color-text: #333832;
+   --color-text-muted: #737970;
+   --color-text-inverse: #FFFFFF;
+
+   /* UI Elements */
+   --color-border: #E4E6DE;
+   --color-shadow: rgba(38, 61, 48, 0.08);
+
+   /* States */
+   --color-success: #2E7D32;
+   --color-error: #DC2626;
+   --color-info: #0EA5E9;
+
+   /* Gradients */
+   --gradient-hero: linear-gradient(180deg, rgba(38, 61, 48, 0.08) 0%, rgba(38, 61, 48, 0.32) 100%);
+}
+
+/* 1. Colors */
+$color-white: #ffffff;
+$color-primary: #185E38;
+$color-primary-hover: #124A2C;
+$color-primary-light: #E7F2E9;
+
+$color-secondary: #A7D795;
+$color-accent: #F7B267;
+
+$color-background: #FFFEFA;
+$color-surface: #FFFFFF;
+$color-surface-soft: #F6F8F4;
+
+$color-text: #151A18;
+$color-text-muted: #66706A;
+$color-border: #E5E9E2;
+
+$color-success: #2F855A;
+$color-error: #C0392B;
+
+// Background colors
+$color-soft-ivory: #F7F8F2;
+$color-pure-white: #FFFFFF;
+
+// Green palette
+$color-pale-sage: #E6EFE5;
+$color-soft-eucalyptus: #B8CCB5;
+$color-muted-forest: #52745A;
+
+// Text colors
+$color-charcoal-green: #303B32;
+$color-sage-grey: #687168;
+
+// Border colors
+$color-mist-grey: #E5E8DF;
+$color-border: #E4E6DE;
+$color-border-subtle: #ECEDE7;
+$color-border-sage: #D3DCCF;
+$color-border-strong: #B8C5B4;
+$color-border-active: #263D30;
+
+// Primary button
+$button-primary-bg: #263D30;
+$button-primary-text: #FFFFFF;
+$button-primary-hover: #1F3026;
+$button-primary-border: #263D30;
+
+// Secondary button
+$button-secondary-bg: transparent;
+$button-secondary-text: #263D30;
+$button-secondary-hover-bg: #E8EDE4;
+$button-secondary-hover-text: #1F3026;
+$button-secondary-border: #879780;
+
+/* 2. Typography */
+$font-heading: "Plus Jakarta Sans", sans-serif;
+$font-body: "Inter", sans-serif;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+
+/* 3. Font sizes */
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-md: 0.9375rem; // 15px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-2xl: 1.5rem; // 24px
+$font-size-3xl: 2rem; // 32px
+$font-size-4xl: 3rem; // 48px
+$font-size-hero: 4.25rem; // 68px
+
+
+/* 4. Spacing */
+$spacing-1: 0.25rem; // 4px
+$spacing-2: 0.5rem; // 8px
+$spacing-3: 0.75rem; // 12px
+$spacing-4: 1rem; // 16px
+$spacing-5: 1.5rem; // 24px
+$spacing-6: 2rem; // 32px
+$spacing-7: 3rem; // 48px
+$spacing-8: 4rem; // 64px
+$spacing-9: 6rem; // 96px
+
+
+/* 5. Layout */
+$container-max-width: 1200px;
+$container-padding: 32px;
+$section-spacing: 96px;
+
+
+/* 6. Border radius */
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-card: 24px;
+$radius-hero: 32px;
+$radius-pill: 999px;
+
+
+/* 7. Shadows */
+$shadow-card: 0 8px 24px rgba(21, 26, 24, 0.06);
+
+$shadow-card-hover: 0 16px 36px rgba(21, 26, 24, 0.10);
+
+$shadow-floating: 0 12px 32px rgba(21, 26, 24, 0.12);
+
+
+/* 8. Responsive breakpoints */
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1440px;
+
+
+/* 9. Transitions */
+$transition-fast: 180ms ease;
+$transition-base: 250ms ease;
+
+
+/* 10. Layering */
+$zindex-dropdown: 1000;
+$zindex-sticky: 1020;
+$zindex-fixed: 1030;
+$zindex-offcanvas-backdrop: 1040;
+$zindex-offcanvas: 1045;
+$zindex-modal-backdrop: 1050;
+$zindex-modal: 1055;
+$zindex-popover: 1070;
+$zindex-tooltip: 1080;
+$zindex-toast: 1090;
+
+/* 11. Hero Captoon */
+$hero-caption-size: clamp(2.5rem, 5vw, 6rem);
+
+/* 12  Line-height ratios */
+$line-height-tight: 1.1;
+$line-height-heading: 1.2;
+$line-height-subheading: 1.25;
+$line-height-body: 1.6;
+$line-height-small: 1.45;
+$line-height-button: 1.2;

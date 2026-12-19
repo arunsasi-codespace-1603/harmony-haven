@@ -1,0 +1,240 @@
+@use "./variables" as v;
+
+/* 1. RESPONSIVE BREAKPOINTS */
+
+@mixin mobile {
+    @media (max-width: v.$breakpoint-mobile) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (max-width: v.$breakpoint-tablet) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (max-width: v.$breakpoint-desktop) {
+        @content;
+    }
+}
+
+@mixin wide-screen {
+    @media (min-width: v.$breakpoint-wide) {
+        @content;
+    }
+}
+
+
+/* 2. FLEXBOX */
+
+@mixin flex($justify: flex-start,
+    $align: center,
+    $direction: row,
+    $gap: 0) {
+    display: flex;
+    justify-content: $justify;
+    align-items: $align;
+    flex-direction: $direction;
+    gap: $gap;
+}
+
+
+/* 3. GRID */
+
+@mixin grid($columns: 1fr 1fr,
+    $gap: 24px) {
+    display: grid;
+    grid-template-columns: $columns;
+    gap: $gap;
+}
+
+
+/* 4. CONTAINER */
+
+@mixin container($max-width: v.$container-max-width) {
+    width: min(calc(100% - 64px), $max-width);
+    margin-inline: auto;
+
+    @include tablet {
+        width: calc(100% - 48px);
+    }
+
+    @include mobile {
+        width: calc(100% - 32px);
+    }
+}
+
+@mixin container-fluid($padding: 4rem,
+    $tablet-padding: 1.5rem,
+    $mobile-padding: 1rem) {
+    width: 100%;
+    padding-inline: $padding;
+
+    @include tablet {
+        padding-inline: $tablet-padding;
+    }
+
+    @include mobile {
+        padding-inline: $mobile-padding;
+    }
+}
+
+/* 5. SECTION SPACING */
+
+@mixin section-spacing {
+    padding-block: v.$section-spacing;
+
+    @include desktop {
+        padding-block: 72px;
+    }
+
+    @include tablet {
+        padding-block: 56px;
+    }
+
+    @include mobile {
+        padding-block: 44px;
+    }
+}
+
+
+/* 6. HEADING TYPOGRAPHY */
+
+@mixin heading($size: 48px,
+    $weight: v.$font-weight-bold) {
+    font-family: v.$font-heading;
+    font-size: $size;
+    font-weight: $weight;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+
+/* 7. RESPONSIVE DISPLAY TYPOGRAPHY */
+
+@mixin display-text {
+    font-family: v.$font-heading;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    font-weight: v.$font-weight-bold;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+}
+
+
+/* 8. PILL BUTTON */
+
+@mixin pill-button($background: v.$color-primary,
+    $color: v.$color-surface) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border: 1px solid transparent;
+    border-radius: v.$radius-pill;
+    background-color: $background;
+    color: $color;
+    font-family: v.$font-body;
+    font-size: v.$font-size-sm;
+    font-weight: v.$font-weight-semibold;
+    cursor: pointer;
+    transition:
+        background-color v.$transition-base,
+        transform v.$transition-base;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+        outline: 3px solid v.$color-secondary;
+        outline-offset: 3px;
+    }
+}
+
+
+/* 9. CARD SURFACE */
+
+@mixin card($radius: v.$radius-card,
+    $padding: 24px) {
+    padding: $padding;
+    border: 1px solid v.$color-border;
+    border-radius: $radius;
+    background-color: v.$color-surface;
+    box-shadow: v.$shadow-card;
+    transition:
+        box-shadow v.$transition-base,
+        transform v.$transition-base;
+}
+
+
+/* 10. CARD HOVER */
+
+@mixin card-hover {
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: v.$shadow-card-hover;
+    }
+}
+
+
+/* 11. IMAGE COVER */
+
+@mixin image-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* 12. ABSOLUTE CENTER */
+
+@mixin absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* 13. FOCUS RING */
+
+@mixin focus-ring {
+    &:focus-visible {
+        outline: 3px solid v.$color-primary;
+        outline-offset: 3px;
+    }
+}
+
+
+/* 14. TEXT TRUNCATION */
+
+@mixin truncate($lines: 1) {
+    overflow: hidden;
+
+    @if $lines ==1 {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    @else {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: $lines;
+        line-clamp: $lines;
+    }
+}
+
+
+/* 15. REDUCED MOTION */
+
+@mixin reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

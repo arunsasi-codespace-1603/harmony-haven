@@ -1,0 +1,140 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.hero-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    &__container {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: clamp(500px, 85dvh, 900px);
+        padding: $spacing-4;
+    }
+
+    // Background image and gradient overlay
+    &__image {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(20, 35, 25, 0.78) 0%,
+                    rgba(20, 35, 25, 0.48) 45%,
+                    rgba(20, 35, 25, 0.12) 100%);
+            pointer-events: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    // Banner content
+    &__content {
+        max-width: 650px;
+    }
+
+    &__title {
+        margin-bottom: $spacing-4;
+        font-size: clamp(2.5rem, 5vw, 5rem);
+        font-weight: $font-weight-medium;
+        line-height: 1.05;
+        color: $color-pure-white;
+
+        span {
+            display: block;
+            color: #e0e6d8;
+        }
+    }
+
+    &__description {
+        max-width: 480px;
+        margin-bottom: $spacing-5;
+        font-size: $font-size-lg;
+        line-height: $line-height-body;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    // Alignment variants
+    &.align-left-bottom &__container {
+        align-items: flex-end;
+        justify-content: flex-start;
+    }
+
+    &.align-right-bottom &__container {
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    &.align-left-top &__container {
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    &.align-right-top &__container {
+        align-items: flex-start;
+        justify-content: flex-end;
+    }
+
+    // Tablet
+    @media (max-width: $breakpoint-tablet) {
+        &__container {
+            min-height: clamp(500px, 75dvh, 700px);
+            padding: $spacing-8 $spacing-4;
+        }
+
+        &__content {
+            max-width: 560px;
+        }
+
+        &__title {
+            font-size: clamp(2.25rem, 7vw, 3.5rem);
+        }
+
+        &__description {
+            max-width: 420px;
+            font-size: $font-size-base;
+        }
+    }
+
+    // Mobile
+    @media (max-width: 480px) {
+        &__container {
+            min-height: 600px;
+            padding: $spacing-6$spacing-3;
+        }
+
+        &__title {
+            font-size: clamp(2rem, 9vw, 2.75rem);
+            line-height: 1.1;
+        }
+
+        &__description {
+            font-size: $font-size-base;
+        }
+
+        // Keep text on the left on small screens
+        &.align-right-bottom &__container,
+        &.align-right-top &__container {
+            justify-content: flex-start;
+        }
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        &__container {
+            padding: $spacing-8;
+        }
+    }
+}

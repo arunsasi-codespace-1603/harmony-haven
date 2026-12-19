@@ -1,0 +1,426 @@
+{
+    "navigation": {
+        "brand": {
+            "id": 1,
+            "image": "/images/logo/logo-small.svg",
+            "brandName": "Harmony Haven"
+        },
+        "menus": [
+            {
+                "id": 1,
+                "slug": "about-us",
+                "label": "About",
+                "path": "/"
+            },
+            {
+                "id": 2,
+                "slug": "services",
+                "label": "Services",
+                "path": "/"
+            },
+            {
+                "id": 3,
+                "slug": "our-team",
+                "label": "Our Team",
+                "path": "/"
+            },
+            {
+                "id": 4,
+                "slug": "contact",
+                "label": "Contact",
+                "path": "/"
+            }
+        ],
+        "contact": {
+            "id": 1,
+            "path": "/",
+            "label": "Get Support"
+        }
+    },
+    "hero-section": {
+        "members": {
+            "id": 1,
+            "slug": "member",
+            "description": "100+ Wellness Experts",
+            "avatar": [
+                {
+                    "id": 1,
+                    "src": "/images/avatar/avatar-1.webp",
+                    "alt": "avatar-1"
+                },
+                {
+                    "id": 2,
+                    "src": "/images/avatar/avatar-2.webp",
+                    "alt": "avatar-2"
+                },
+                {
+                    "id": 3,
+                    "src": "/images/avatar/avatar-3.webp",
+                    "alt": "avatar-3"
+                }
+            ]
+        },
+        "heroContent": {
+            "heroImage": "/images/hero-image/hero-image.png",
+            "heading": "Together for making a brighter future",
+            "subheading": "You don't have to face life's challenges alone. We're here to listen, support, and help you find your path to a healthier, happier mind.",
+            "ctaButton": {
+                "label": "Join our community",
+                "link": "/"
+            }
+        },
+        "officialPartners": {
+            "partnersHeading": "Our trusted partners",
+            "partners": [
+                {
+                    "id": 1,
+                    "name": "Partner 1",
+                    "logo": "/images/partners/partner-1.png"
+                },
+                {
+                    "id": 2,
+                    "name": "Partner 2",
+                    "logo": "/images/partners/partner-2.png"
+                },
+                {
+                    "id": 3,
+                    "name": "Partner 3",
+                    "logo": "/images/partners/partner-3.png"
+                },
+                {
+                    "id": 4,
+                    "name": "Partner 4",
+                    "logo": "/images/partners/partner-4.png"
+                }
+            ]
+        },
+        "featureMedia": {
+            "backgroundImage": "/images/hero-image/hero-image.png",
+            "cardIcon": "Heart",
+            "cardTitle": "Dedicated Team",
+            "cardDescription": "Our compassionate team is here to listen and guide you.",
+            "cardLinkText": "Talk to experts",
+            "cardLinkUrl": "/team"
+        }
+    },
+    "sections": {
+        "about": {
+            "id": "about-section",
+            "mainTitle": "About Us",
+            "mainTag": "A gentler way forward",
+            "sectionTitle": "Your journey to feeling better starts here.",
+            "sectionDescription": [
+                "Life can feel overwhelming sometimes. You deserve a place where you can pause, feel understood, and find the support you need",
+                "We’re here to make mental wellness feel more approachable through thoughtful guidance, meaningful connections, and care that meets you where you are."
+            ]
+        },
+        "services": {
+            "id": "services-section",
+            "mainTitle": "Small Steps. Meaningful Change.",
+            "mainTag": "Our Community",
+            "sectionDescription": "Whether you're seeking support or hoping to make a difference, there's a place for you here. Together, we can create a more understanding and compassionate approach to mental wellness.",
+            "sectionImage": "/images/services/service-image.png",
+            "services": [
+                {
+                    "id": "donate",
+                    "title": "Make a Difference",
+                    "subTitle": "Donate",
+                    "icon": "HandHeart",
+                    "description": "Your kindness can help someone access the support they need. Every contribution helps create more opportunities for care, connection, and hope.",
+                    "path": "/donate",
+                    "pathText": "Donate now"
+                },
+                {
+                    "id": "join-our-community",
+                    "title": "Be Part of Something Good",
+                    "subTitle": "Join our community",
+                    "icon": "UsersRound",
+                    "description": "Bring your ideas, skills, and compassion to a community that believes everyone deserves to feel supported and understood.",
+                    "path": "/community",
+                    "pathText": "Join our community"
+                },
+                {
+                    "id": "talk-without-fear",
+                    "title": "Talk Without Fear",
+                    "subTitle": "Confidential Support",
+                    "icon": "MessageCircle",
+                    "description": "Sometimes, sharing what's on your mind is a meaningful first step. Connect with a trained support person in a welcoming, non-judgmental space.",
+                    "path": "/support",
+                    "pathText": "Start a conversation"
+                },
+                {
+                    "id": "get-professional-gidance",
+                    "title": "Get Professional Guidance",
+                    "subTitle": "Meet a therapist",
+                    "icon": "Stethoscope",
+                    "description": "You deserve care that considers your individual needs. Connect with a qualified mental health professional to explore suitable treatment and support options.",
+                    "path": "/guidance",
+                    "pathText": "Explore your options"
+                }
+            ]
+        },
+        "videoBanner": [
+            {}
+        ],
+        "programs": {
+            "id": "programs",
+            "mainTitle": "Support for Every Stage",
+            "mainTag": "Find Your Support",
+            "sectionDescription": "We combine expertise and empathy to help individuals, couples, and families navigate mental health with confidence and hope.",
+            "services": [
+                {
+                    "id": "couple-care",
+                    "title": "Teen Support",
+                    "description": "A safe, understanding space to navigate emotions, relationships, school, and life's transitions.",
+                    "image": "/images/programs/teen.jpeg",
+                    "path": "/services/teen-support"
+                },
+                {
+                    "id": "couples-care",
+                    "title": "Couples & Relationship Care",
+                    "description": "Build stronger connections through open communication, mutual understanding, and guided support.",
+                    "image": "/images/programs/couple.jpeg",
+                    "path": "/services/couples-care"
+                },
+                {
+                    "id": "individual-counselling",
+                    "title": "Individual Counselling",
+                    "description": "Explore your thoughts and feelings in a supportive space where your experiences matter.",
+                    "image": "/images/programs/individual.jpeg",
+                    "path": "/services/individual-counselling"
+                },
+                {
+                    "id": "family-wellness",
+                    "title": "Family Wellness",
+                    "description": "Strengthen family relationships with practical guidance, empathy, and healthier ways to communicate.",
+                    "image": "/images/programs/family.jpeg",
+                    "path": "/services/family-wellness"
+                }
+            ]
+        },
+        "contact": {
+            "id": 1,
+            "tag": "Get in touch",
+            "sectionTitle": " We're Here to Listen to You.",
+            "sectionDescription": "Have a question or need support? Send us a message. We'd love to hear from you and help you find theright path towards better wellbeing.",
+            "sectionImage": "/images/contact/contact.jpeg",
+            "imageAlt": "Get in touch"
+        }
+    },
+    "heroBanners": [
+        {
+            "id": 1,
+            "page": "homepage",
+            "position": "hero",
+            "title": "Together for a Brighter Future",
+            "subtitle": "Your journey to better mental wellbeing starts here.",
+            "image": "/images/hero/hero-1.webp"
+        },
+        {
+            "id": 2,
+            "page": "homepage",
+            "position": "about-bottom",
+            "title": "You Don't Have to Face It Alone",
+            "subtitle": "Find support and take the next step towards wellbeing.",
+            "image": "/images/hero/hero-home-2.jpeg"
+        },
+        {
+            "id": 3,
+            "page": "homepage",
+            "position": "services-bottom",
+            "title": "Your Wellbeing Matters",
+            "subtitle": "Explore the support that's right for you.",
+            "image": "/images/wellbeing-banner.jpg"
+        }
+    ],
+    "videoBanners": [
+        {
+            "id": 1,
+            "page": "homepage",
+            "position": "hero",
+            "videoUrl": "/video/video-banner-1.mp4"
+        }
+    ],
+    "footer-menu": [
+        {
+            "id": "brand",
+            "slug": "brand",
+            "label": "Harmony Haven",
+            "description": "Compassionate mental health support, guidance, and resources to help individuals find balance and build emotional well-being.",
+            "logo": "/images/logo/logo.png",
+            "opening": "10:00AM - 05:00PM Mon-Fri",
+            "email": "hello@harmonyhaven.org",
+            "phone": "+91 00000 00000",
+            "address": [
+                "Kerala, India"
+            ],
+            "type": "brand"
+        },
+        {
+            "id": "useful-links",
+            "slug": "useful-links",
+            "label": "Useful Links",
+            "type": "menu",
+            "links": [
+                {
+                    "id": "about-harmony",
+                    "slug": "about-harmony",
+                    "label": "About Harmony",
+                    "path": "/"
+                },
+                {
+                    "id": "our-team",
+                    "slug": "our-team",
+                    "label": "Our Team",
+                    "path": "/"
+                },
+                {
+                    "id": "certificates",
+                    "slug": "certificates",
+                    "label": "Certificates",
+                    "path": "/"
+                }
+            ]
+        },
+        {
+            "id": "services",
+            "slug": "services",
+            "label": "Services",
+            "type": "menu",
+            "links": [
+                {
+                    "id": "teen-support",
+                    "slug": "teen-supprt",
+                    "label": "Teen Support",
+                    "path": "/"
+                },
+                {
+                    "id": "couple-care",
+                    "slug": "teen-supprt",
+                    "label": "Couple Care",
+                    "path": "/"
+                },
+                {
+                    "id": "individual-counselling",
+                    "slug": "individual-counselling",
+                    "label": "Individual Counselling",
+                    "path": "/"
+                },
+                {
+                    "id": "family-wellness",
+                    "slug": "family-wellness",
+                    "label": "Family Wellness",
+                    "path": "/"
+                }
+            ]
+        },
+        {
+            "id": "social-media",
+            "slug": "social-media",
+            "label": "Social Media",
+            "type": "Social Media",
+            "links": [
+                {
+                    "id": "instagram",
+                    "slug": "instagram",
+                    "label": "Instagram",
+                    "path": "/"
+                },
+                {
+                    "id": "facebook",
+                    "slug": "facebook",
+                    "label": "Facebook",
+                    "path": "/"
+                },
+                {
+                    "id": "youtube",
+                    "slug": "youtube",
+                    "label": "Youtube",
+                    "path": "/"
+                },
+                {
+                    "id": "linked-in",
+                    "slug": "linked-in",
+                    "label": "LinkedIn",
+                    "path": "/"
+                }
+            ]
+        }
+    ],
+    "footer": {
+        "brand": {
+            "slug": "brand",
+            "name": "Harmony Haven",
+            "description": "Compassionate mental health support, guidance, and resources to help individuals find balance and build emotional well-being."
+        },
+        "menus": [
+            {
+                "id": 1,
+                "slug": "quick-link",
+                "title": "Quick Links",
+                "links": [
+                    {
+                        "slug": "home",
+                        "label": "Home",
+                        "href": "/"
+                    },
+                    {
+                        "slug": "about-us",
+                        "label": "About Us",
+                        "href": "/about"
+                    },
+                    {
+                        "slug": "our-services",
+                        "label": "Our Services",
+                        "href": "/services"
+                    },
+                    {
+                        "slug": "contact",
+                        "label": "Contact",
+                        "href": "/contact"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "slug": "support",
+                "title": "Support",
+                "links": [
+                    {
+                        "slug": "faq",
+                        "label": "FAQs",
+                        "href": "/faqs"
+                    },
+                    {
+                        "slug": "privacy-policy",
+                        "label": "Privacy Policy",
+                        "href": "/privacy-policy"
+                    },
+                    {
+                        "slug": "terms-and-conditions",
+                        "label": "Terms & Conditions",
+                        "href": "/terms-and-conditions"
+                    }
+                ]
+            }
+        ],
+        "contact": {
+            "slug": "contact",
+            "title": "Contact",
+            "email": "hello@harmonyhaven.org",
+            "phone": "+91 00000 00000",
+            "address": [
+                "Kerala, India"
+            ]
+        },
+        "companyDetails": {
+            "slug": "company",
+            "title": "Company",
+            "name": "Harmony Haven Foundation",
+            "description": "Promoting mental health awareness and emotional well-being.",
+            "registrationNumber": "",
+            "workingHours": "Monday – Friday, 9:00 AM – 5:00 PM"
+        },
+        "copyright": "Harmony Haven Foundation. All rights reserved."
+    }
+}

@@ -1,0 +1,146 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.services-section {
+    padding: 0 0 $spacing-9 0;
+
+    &__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: $spacing-8;
+    }
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        min-width: 0;
+    }
+
+    &__title {
+        margin-bottom: $spacing-4;
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-medium;
+        line-height: 1.15;
+        color: $color-text;
+    }
+
+    &__desc {
+        max-width: 480px;
+        margin-bottom: $spacing-6;
+        color: $color-text-muted;
+        font-size: $font-size-base;
+        line-height: $line-height-body;
+    }
+
+    &__image {
+        width: 100%;
+        max-height: 450px;
+        border-radius: 0.5rem;
+        aspect-ratio: 4 / 3;
+        position: relative;
+        overflow: hidden;
+
+        &::after {
+            position: absolute;
+            content: "";
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    rgba(20, 27, 21, 0.55) 0%,
+                    rgba(20, 27, 21, 0.38) 30%,
+                    rgba(20, 27, 21, 0.2) 65%,
+                    rgba(20, 27, 21, 0.08) 100%);
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+        gap: 1rem;
+    }
+
+    @media (min-width: $breakpoint-tablet) {
+        &__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            min-width: 0;
+            gap: 1rem;
+        }
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        &__layout {
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: $spacing-8;
+            align-items: stretch;
+        }
+
+        &__grid {
+            grid-column: 1;
+            grid-row: 1;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__intro {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        &__image {
+            flex: 1;
+            // min-height: 220px;
+            margin-top: $spacing-6;
+            aspect-ratio: auto;
+        }
+
+        // .service-item {
+        //     padding: $spacing-4;
+        //     //  min-height: 220px;
+        // }
+
+        // .service-item__heading {
+        //     flex-wrap: wrap;
+        // }
+
+        // .service-item__title {
+        //     font-size: $font-size-base;
+        // }
+    }
+
+    // Desktop
+    // @media (min-width: $breakpoint-desktop) {
+    //     &__layout {
+    //         grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    //         gap: $spacing-8;
+    //     }
+
+    //     &__image {
+    //         min-height: 350px;
+    //     }
+
+    //     .service-item {
+    //         padding: $spacing-6;
+    //         // min-height: 260px;
+    //     }
+
+    //     .service-item__heading {
+    //         flex-wrap: nowrap;
+    //     }
+
+    //     .service-item__title {
+    //         font-size: $font-size-lg;
+    //     }
+    // }
+}
