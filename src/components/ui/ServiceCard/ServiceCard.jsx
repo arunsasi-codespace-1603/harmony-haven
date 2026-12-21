@@ -1,15 +1,7 @@
-
 import "./ServiceCard.scss";
 
 import * as LucideIcons from "lucide-react";
 import { Link } from "react-router";
-
-const ALLOWED_ICONS = {
-    HandHeart: LucideIcons.HandHeart,
-    UsersRound: LucideIcons.UsersRound,
-    MessageCircle: LucideIcons.MessageCircle,
-    Stethoscope: LucideIcons.Stethoscope,
-};
 
 const DEFAULT_ICON = LucideIcons.Heart;
 
@@ -25,12 +17,21 @@ const ServicesCard = ({ content }) => {
         pathText = "More Details",
     } = content;
 
-    const Icon = ALLOWED_ICONS[icon] || DEFAULT_ICON;
+    // Dynamically get any valid Lucide icon by its name
+    const Icon =
+        typeof icon === "string" &&
+            Object.prototype.hasOwnProperty.call(LucideIcons, icon) &&
+            LucideIcons[icon]
+            ? LucideIcons[icon]
+            : DEFAULT_ICON;
 
     return (
         <article className="service-item">
             <div className="service-item__heading">
-                <div className="service-item__icon" aria-hidden="true">
+                <div
+                    className="service-item__icon"
+                    aria-hidden="true"
+                >
                     <Icon size={24} strokeWidth={1.6} />
                 </div>
 
@@ -56,7 +57,10 @@ const ServicesCard = ({ content }) => {
             )}
 
             {path && (
-                <Link to={path} className="link-hover service-item__link">
+                <Link
+                    to={path}
+                    className="link-hover service-item__link"
+                >
                     {pathText}
                 </Link>
             )}

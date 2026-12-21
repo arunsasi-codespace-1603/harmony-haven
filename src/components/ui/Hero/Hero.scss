@@ -4,13 +4,13 @@
 .hero-area {
     position: relative;
     // padding: $spacing-4 0;
-    padding-bottom: $spacing-8;
+    padding-block: $spacing-8;
 
     &__container {
         display: flex;
         flex-direction: column;
         gap: 2.5rem;
-        //min-height: 85dvh;
+        min-height: 85dvh;
     }
 
     &__header {
@@ -118,8 +118,8 @@
         }
 
         &__overlay {
-            bottom: $spacing-5;
-            right: $spacing-5;
+            bottom: $spacing-3;
+            right: $spacing-3;
             width: calc(100% - 3rem);
         }
     }

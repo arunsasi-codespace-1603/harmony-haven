@@ -10,7 +10,7 @@
                 "id": 1,
                 "slug": "about-us",
                 "label": "About",
-                "path": "/"
+                "path": "/about-us"
             },
             {
                 "id": 2,
@@ -226,11 +226,11 @@
         },
         {
             "id": 3,
-            "page": "homepage",
-            "position": "services-bottom",
+            "page": "pageabout",
+            "position": "aboutpage",
             "title": "Your Wellbeing Matters",
             "subtitle": "Explore the support that's right for you.",
-            "image": "/images/wellbeing-banner.jpg"
+            "image": "/images/hero/hero-home-2.jpeg"
         }
     ],
     "videoBanners": [
@@ -422,5 +422,92 @@
             "workingHours": "Monday – Friday, 9:00 AM – 5:00 PM"
         },
         "copyright": "Harmony Haven Foundation. All rights reserved."
-    }
+    },
+    "pages": [
+        {
+            "id": "about",
+            "title": "About Us",
+            "sections": {
+                "hero": {
+                    "id": "hero-image",
+                    "imageUrl": "/images/page-about/hero-1.png"
+                },
+                "overview": {
+                    "tagLine": "Our Story",
+                    "title": "Compassion, awareness, and support for every mind.",
+                    "sectionTitle": "Making mental health awareness accessible to everyone.",
+                    "sectionDescription": [
+                        "We are a team of dedicated individuals committed to breaking the stigma surrounding mental health. Through informative resources, education, and accessible support, we aim to raise awareness, encourage open conversations, and help people find the guidance they need in a safe and inclusive space."
+                    ]
+                },
+                "whyChooseUs": {
+                    "tagline": "Why Choose Us",
+                    "title": "Care that puts people first.",
+                    "description": "Creating a compassionate space for better mental well-being.",
+                    "image": "/images/hero/hero-home-2.jpeg",
+                    "items": [
+                        {
+                            "id": "compassionate-support",
+                            "title": "Compassionate support",
+                            "description": "We create a safe, welcoming space where everyone feels heard, understood, and supported without judgment.",
+                            "icon": "HeartHandshake"
+                        },
+                        {
+                            "id": "reliable-resources",
+                            "title": "Reliable resources",
+                            "description": "Explore informative content and practical resources to better understand mental health and emotional well-being.",
+                            "icon": "BookOpen"
+                        },
+                        {
+                            "id": "inclusive-community",
+                            "title": "Inclusive community",
+                            "description": "We encourage open conversations and work to break the stigma surrounding mental health.",
+                            "icon": "UsersRound"
+                        },
+                        {
+                            "id": "secure-support",
+                            "title": "Secure support",
+                            "description": "Your privacy matters. We aim to create a safe, respectful space where you can explore mental health resources with confidence and peace of mind.",
+                            "icon": "ShieldCheck"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "services",
+            "title": "Our Services",
+            "sections": {
+                "hero": {
+                    "tagline": "How We Help",
+                    "title": "Support for every step of your journey.",
+                    "description": "Explore compassionate resources and support for your mental well-being."
+                },
+                "serviceList": {
+                    "tagline": "Our Services",
+                    "title": "Find the support that's right for you.",
+                    "items": [
+                        {
+                            "id": "counselling",
+                            "title": "Counselling Support",
+                            "description": "A supportive space to explore your thoughts, emotions and challenges.",
+                            "icon": "MessagesSquare"
+                        },
+                        {
+                            "id": "awareness",
+                            "title": "Mental Health Awareness",
+                            "description": "Accessible information to help you better understand mental health.",
+                            "icon": "BookOpen"
+                        },
+                        {
+                            "id": "community",
+                            "title": "Community Support",
+                            "description": "Opportunities to connect with people who understand your experiences.",
+                            "icon": "UsersRound"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
 }

@@ -2,8 +2,10 @@
 @use "../../../styles/abstracts/mixins" as *;
 
 .navigation {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     padding: $spacing-2 0;
     z-index: $zindex-sticky;
 
@@ -175,4 +177,3 @@
             visibility 0s;
     }
 }
-

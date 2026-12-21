@@ -1,14 +1,12 @@
 import "./Home.scss";
 import { useEffect, useState } from "react";
 
-import Navigation from "../../components/ui/Navigation/Navigation";
 import Hero from "../../components/ui/Hero/Hero";
 import IntroAbout from "../../components/sections/IntroAbout/IntroAbout";
 import Services from "../../components/sections/Services/Services";
 import HeroBanner from "../../components/sections/HeroBanner/HeroBanner";
 import Programs from "../../components/sections/Programs/Programs";
 import Contact from "../../components/sections/Contact/Contact";
-import Footer from "../../components/ui/Footer/Footer";
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 
 import {
@@ -84,36 +82,26 @@ const Home = () => {
     );
 
     return (
-        <div className="page-holder">
-            <Navigation />
+        <>
+            {serverError && (
+                <p role="alert">{serverError}</p>
+            )}
+            <Hero />
+            <IntroAbout />
+            <Services />
+            {videoBanner && (
+                <VideoBanner content={videoBanner} />
+            )}
+            <Programs />
 
-            <main>
-                {serverError && (
-                    <p role="alert">{serverError}</p>
-                )}
-
-                <Hero />
-                <IntroAbout />
-                <Services />
-
-                {videoBanner && (
-                    <VideoBanner content={videoBanner} />
-                )}
-
-                <Programs />
-
-                {heroBanner && (
-                    <HeroBanner
-                        content={heroBanner}
-                        position="align-left-bottom"
-                    />
-                )}
-
-                <Contact />
-            </main>
-
-            <Footer />
-        </div>
+            {heroBanner && (
+                <HeroBanner
+                    content={heroBanner}
+                    position="align-left-bottom"
+                />
+            )}
+            <Contact />
+        </>
     );
 };
 

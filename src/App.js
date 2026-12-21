@@ -1,11 +1,9 @@
 import './App.scss';
-import { BrowserRouter } from 'react-router';
-import Home from "./pages/Home/Home";
+
+import AppRoutes from './routes/AppRoutes';
 function App() {
   return (
-    <BrowserRouter>
-      <Home />
-    </BrowserRouter>
+    <AppRoutes />
   );
 }
 

@@ -53,7 +53,7 @@ export const getProgramsSectionContent = async () => {
     return data.programs;
 }
 
-export const getHeroBanners = async (page = "homepage") => {
+export const getHeroBanners = async (page) => {
     const response = await fetch(
         `${BASE_URL}/heroBanners?page=${page}`
     );
@@ -99,4 +99,16 @@ export const getNavigation = async () => {
     const data = await response.json();
 
     return data;
+};
+
+export const getPageContent = async (pageId) => {
+    const response = await fetch(
+        `${BASE_URL}/pages/${pageId}`
+    );
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ${pageId} page`);
+    }
+
+    return response.json();
 };

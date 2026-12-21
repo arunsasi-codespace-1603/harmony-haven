@@ -22,7 +22,7 @@
         }
 
         &__caption {
-            flex: 0 0 40%;
+            flex: 0 0 30%;
         }
 
         &__content {
@@ -33,10 +33,14 @@
 
 .main-title {
     margin-bottom: $spacing-4;
-    font-size: $font-size-3xl;
+    font-size: $font-size-xl;
     font-weight: $font-weight-medium;
     line-height: 1.15;
     color: $color-text;
+
+    @media (min-width: $breakpoint-tablet) {
+        font-size: $font-size-3xl;
+    }
 }
 
 .tagline {
