@@ -7,8 +7,6 @@ const Hero = ({ content }) => {
     if (!content) return null;
 
     const {
-        image,
-        imageAlt,
         heading,
         description,
         cta,

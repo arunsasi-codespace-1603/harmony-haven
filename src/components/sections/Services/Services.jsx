@@ -9,7 +9,6 @@ const Services = ({ content }) => {
 
     const {
         eyebrow,
-        tagline,
         heading,
         description,
         image,

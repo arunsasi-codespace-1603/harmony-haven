@@ -7,7 +7,7 @@ import ServiceCard from "../../../../components/ui/ServiceCard/ServiceCard";
 const AboutValues = ({ content }) => {
 
     if (!content) return null;
-    const { eyebrow, tagline, description, image, imageAlt, items } = content;
+    const { eyebrow, tagline, description, image, imageAlt } = content;
     const coreValues = Array.isArray(content?.items)
         ? content.items
         : [];

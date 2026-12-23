@@ -5,9 +5,7 @@ const SectionHeroImage = ({ content }) => {
     const {
         image,
         imageAlt,
-        eyebrow,
-        tagline,
-        description
+        eyebrow
     } = content;
 
     console.log(content)
