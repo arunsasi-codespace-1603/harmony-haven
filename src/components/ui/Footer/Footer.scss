@@ -13,6 +13,7 @@
     &__grid {
         display: flex;
         flex-direction: column;
+        gap: $spacing-2;
     }
 
     &__column {
@@ -33,11 +34,11 @@
 
 .accordion-block {
     border-top: 1px solid rgba(0, 0, 0, 0.09);
-    background-color: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
 
     &__header {
         width: 100%;
-        padding: 0.75rem;
+        padding: $spacing-3 0;
         display: flex;
         align-items: center;
         font-weight: $font-weight-medium;
@@ -48,9 +49,10 @@
         background-color: transparent;
 
         .label {
-            font-size: $font-size-lg;
+            font-size: $font-size-base;
             flex-grow: 1;
             flex-wrap: wrap;
+            font-weight: $font-weight-medium;
         }
 
         .icon {
@@ -65,7 +67,7 @@
     }
 
     &__body {
-        padding: 0.75rem;
+        padding: $spacing-2 0;
         display: none;
     }
 
@@ -93,7 +95,7 @@
     }
 
     @media (min-width: $breakpoint-desktop) {
-        border-top: 0;
+        border: 0;
 
         &__body {
             display: block;
@@ -117,10 +119,20 @@
     &__logo {
         margin: 0 0 $spacing-4 0;
         max-width: 250px;
+        display: block;
 
         img {
             width: 100%;
         }
+    }
+
+
+    &__heading {
+        font-size: $font-size-base;
+        flex-grow: 1;
+        flex-wrap: wrap;
+        font-weight: $font-weight-medium;
+        margin-bottom: $spacing-4;
     }
 
     &__label {
@@ -192,4 +204,8 @@
     &__right {
         padding: $spacing-2 0;
     }
+}
+
+.d-block {
+    display: block;
 }

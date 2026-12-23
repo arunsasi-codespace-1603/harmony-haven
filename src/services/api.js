@@ -1,7 +1,21 @@
 const BASE_URL = "http://localhost:3001";
 
-export const getFooterMenus = async () => {
-    const response = await fetch(`${BASE_URL}/footer-menu`);
+// Fetch Navigation
+export const getNavigation = async () => {
+    const response = await fetch(`${BASE_URL}/navigation`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch content");
+    }
+
+    const data = await response.json();
+
+    return data;
+};
+
+// Fetch Footer
+export const getFooter = async () => {
+    const response = await fetch(`${BASE_URL}/footer`);
 
     if (!response.ok) {
         throw new Error("Failed to fetch data");
@@ -89,17 +103,7 @@ export const getContactSection = async () => {
 
     return data.contact;
 };
-export const getNavigation = async () => {
-    const response = await fetch(`${BASE_URL}/navigation`);
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch content");
-    }
-
-    const data = await response.json();
-
-    return data;
-};
 
 export const getPageContent = async (pageId) => {
     const response = await fetch(

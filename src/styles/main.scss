@@ -2,6 +2,8 @@
 @use "./base/typography";
 @use "./base/global";
 
+@use "./utils/spacing";
+
 @use "./components/button";
-@use "./components//input";
+@use "./components/input";
 @use "./layout/container";

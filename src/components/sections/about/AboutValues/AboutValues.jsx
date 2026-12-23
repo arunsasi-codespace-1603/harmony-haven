@@ -11,7 +11,7 @@ const AboutValues = ({ content }) => {
     if (!content) return null;
 
     return (
-        <section className="about-values">
+        <section className="about-values  section-padding">
             <div className="container-fluid">
                 <div className="about-values__layout">
 

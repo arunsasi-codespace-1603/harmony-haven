@@ -4,7 +4,7 @@ const WellnessGallery = ({ content }) => {
     if (!content) return null;
     const images = content.slice(0, 4);
     return (
-        <section className="wellness">
+        <section className="wellness  section-padding">
             <div className="container-fluid">
                 <div className="wellness-gallery">
                     {images.map((image) => (

@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import TagLine from "../../ui/TagLine/TagLine";
 const Booking = () => {
     return (
-        <main className="booking-page">
-            <section className="booking-section">
+        <div className="booking-page">
+            <section className="booking-section section-padding">
                 <div className="container">
                     <div className="booking-section__layout">
 
@@ -138,7 +138,7 @@ const Booking = () => {
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }
 export default Booking

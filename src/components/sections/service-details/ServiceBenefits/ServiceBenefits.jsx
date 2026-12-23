@@ -22,7 +22,7 @@ const ServiceBenefits = ({ content }) => {
     };
 
     return (
-        <section className="service-benefits">
+        <section className="service-benefits section-padding">
             <div className="container-fluid">
                 <div className="service-benefits__layout">
                     <div className="service-benefits__content">

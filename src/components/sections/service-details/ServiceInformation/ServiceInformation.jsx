@@ -7,7 +7,7 @@ const ServiceInformation = ({ content }) => {
     if (experiences.length === 0) return null;
 
     return (
-        <section className="service-information">
+        <section className="service-information section-padding">
             <div className="container-fluid">
                 <div className="service-information__layout">
                     <div className="service-information__main">

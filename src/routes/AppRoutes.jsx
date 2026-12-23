@@ -11,10 +11,10 @@ const AppRoutes = () => {
             <Routes>
                 <Route element={<MainLayout />} >
                     <Route path="/" element={<Home />} />
-                    <Route path="/about-us" element={<About />} />
+                    {/*    <Route path="/about-us" element={<About />} />
                     <Route path="/contact" element={<ContactUs />} />
                     <Route path="/services" element={<Services />} />
-                    <Route path="/services/:slug" element={<ServiceDetails />} />
+                    <Route path="/services/:slug" element={<ServiceDetails />} /> */}
                 </Route>
             </Routes>
         </BrowserRouter>

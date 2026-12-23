@@ -10,7 +10,7 @@ const AboutOverView = ({ content }) => {
     } = content;
 
     return (
-        <section className="about-overview">
+        <section className="about-overview  section-padding">
             <div className="container-fluid">
                 <div className="about-overview__container">
                     <div className="about-overview__layout">

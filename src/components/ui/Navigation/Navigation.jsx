@@ -1,7 +1,10 @@
+
 import "./Navigation.scss";
-import { LayoutGridCircles, X } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { LayoutGridCircles, X } from "lucide-react";
+
 import { getNavigation } from "../../../services/api";
 
 const Navigation = () => {
@@ -9,16 +12,27 @@ const Navigation = () => {
     const [navigation, setNavigation] = useState(null);
 
     useEffect(() => {
+        let isMounted = true;
+
         const fetchNavigation = async () => {
             try {
                 const data = await getNavigation();
-                setNavigation(data);
+
+                if (isMounted) {
+                    setNavigation(data);
+                }
             } catch (error) {
-                console.error("Failed to load navigation:", error);
+                if (isMounted) {
+                    console.error("Failed to load navigation:", error);
+                }
             }
         };
 
         fetchNavigation();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     const toggleMenu = () => {
@@ -33,7 +47,7 @@ const Navigation = () => {
     const menus = Array.isArray(navigation?.menus)
         ? navigation.menus
         : [];
-    const contact = navigation?.contact;
+    const ctaButton = navigation?.cta;
 
     return (
         <header
@@ -41,13 +55,17 @@ const Navigation = () => {
                 }`}
         >
             <div className="container-fluid">
-                <nav className="navigation__container">
+                <nav
+                    className="navigation__container"
+                    aria-label="Main navigation"
+                >
                     <button
                         type="button"
                         className="navigation__toggler"
                         onClick={toggleMenu}
-                        aria-label="Open navigation menu"
+                        aria-label={isMenuOpen ? "Menu open" : "Open navigation menu"}
                         aria-expanded={isMenuOpen}
+                        aria-controls="primary-navigation"
                     >
                         <LayoutGridCircles size={22} />
                     </button>
@@ -56,11 +74,22 @@ const Navigation = () => {
                         to="/"
                         className="navigation__logo"
                         onClick={closeMenu}
+                        aria-label={`${brand?.name ?? "Harmony Haven"} home`}
                     >
-                        Logo
+                        {brand?.image && (
+                            <img
+                                src={brand.image}
+                                alt={brand.name ?? "Harmony Haven"}
+                                width="160"
+                                height="48"
+                            />
+                        )}
                     </Link>
 
-                    <div className="navigation-menu">
+                    <div
+                        id="primary-navigation"
+                        className="navigation-menu"
+                    >
                         <div className="navigation-menu__header">
                             <button
                                 type="button"
@@ -75,7 +104,7 @@ const Navigation = () => {
                         <ul className="navigation-menu__list">
                             {menus.map(({ id, slug, path, label }) => (
                                 <li
-                                    key={id ?? slug}
+                                    key={id ?? slug ?? path}
                                     className="navigation-menu__item"
                                 >
                                     <Link
@@ -90,17 +119,19 @@ const Navigation = () => {
                         </ul>
                     </div>
 
-                    <div className="navigation__actions">
-                        {contact && (
+                    {ctaButton && (
+                        <div className="navigation__actions">
                             <Link
-                                to={contact.path || "/book-session"}
-                                className="button-default"                            >
-                                <div className="button-default__label">
-                                    {contact.label || "Get Support"}
-                                </div>
+                                to={ctaButton.path || "/contact"}
+                                className="button-default"
+                                onClick={closeMenu}
+                            >
+                                <span className="button-default__label">
+                                    {ctaButton.label || "Get Support"}
+                                </span>
                             </Link>
-                        )}
-                    </div>
+                        </div>
+                    )}
                 </nav>
             </div>
         </header>

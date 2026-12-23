@@ -68,7 +68,7 @@ const Services = () => {
 
             <SectionHeroImage content={sections.hero} />
             <SectionOverview content={overviewContent} />
-            <section className="mental-health-resources">
+            <section className="mental-health-resources  section-padding">
                 <div className="container-fluid">
                     <div className="mental-health-resources__grid">
                         {serviceList.map((service, index) => (
