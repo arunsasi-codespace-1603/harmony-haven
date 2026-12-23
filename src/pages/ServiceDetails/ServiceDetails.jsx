@@ -21,6 +21,12 @@ const ServiceDetails = () => {
     const [error, setError] = useState("");
 
     useEffect(() => {
+        if (!slug) {
+            setError("Service page not found.");
+            setLoading(false);
+            return;
+        }
+
         let isActive = true;
 
         const fetchPage = async () => {
@@ -35,10 +41,10 @@ const ServiceDetails = () => {
                 }
             } catch (err) {
                 if (isActive) {
+                    setPage(null);
                     setError(
                         err.message || "Unable to load this service page."
                     );
-                    setPage(null);
                 }
             } finally {
                 if (isActive) {
@@ -47,12 +53,7 @@ const ServiceDetails = () => {
             }
         };
 
-        if (slug) {
-            fetchPage();
-        } else {
-            setError("Service page not found.");
-            setLoading(false);
-        }
+        fetchPage();
 
         return () => {
             isActive = false;
@@ -81,36 +82,32 @@ const ServiceDetails = () => {
         );
     }
 
-    const { sections = {} } = page;
-    console.log(sections)
+    const sections = page.sections ?? {};
+
     return (
         <main className="service-details">
             <div className="page-container">
+                {sections.hero && (
+                    <SectionHeroImages content={sections.hero} />
+                )}
 
-                <SectionHeroImages
-                    content={sections.hero}
-                />
+                {sections.overview && (
+                    <SectionOverview content={sections.overview} />
+                )}
 
-                <SectionOverview
-                    content={sections.overview}
-                />
+                {sections.information && (
+                    <ServiceInformation content={sections.information} />
+                )}
 
-                <ServiceInformation
-                    content={sections.information}
-                />
+                {sections.benefits && (
+                    <ServiceBenefits content={sections.benefits} />
+                )}
 
-                <ServiceBenefits
-                    content={sections.benefits}
-                />
-
-                <VideoBanner
-                    content={sections.videoBanner}
-                />
+                {sections.videoBanner && (
+                    <VideoBanner content={sections.videoBanner} />
+                )}
 
                 <Bookings />
-
-
-
             </div>
         </main>
     );

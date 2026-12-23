@@ -37,86 +37,99 @@ export const getPageContent = async (pageId) => {
     return response.json();
 };
 
-
-export const getHeroData = async () => {
-    const response = await fetch(`${BASE_URL}/hero-section`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch data");
-    }
-
-    return response.json();
-}
-
-export const getAboutSectionContent = async () => {
-    const response = await fetch(`${BASE_URL}/sections`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch data");
-    }
-
-    const data = await response.json();
-    return data.about;
-}
-
-export const getServiceSectionContent = async () => {
-    const response = await fetch(`${BASE_URL}/sections`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch data");
-    }
-
-    const data = await response.json();
-    return data.services;
-}
-
-export const getProgramsSectionContent = async () => {
-    const response = await fetch(`${BASE_URL}/sections`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch data");
-    }
-
-    const data = await response.json();
-    return data.programs;
-}
-
-export const getHeroBanners = async (page) => {
+// Fetch contsct section
+export const getContactSection = async (sectionId, options = {}) => {
     const response = await fetch(
-        `${BASE_URL}/heroBanners?page=${page}`
+        `${BASE_URL}/sections/${sectionId}`,
+        options
     );
 
     if (!response.ok) {
-        throw new Error("Failed to fetch hero banners");
+        throw new Error(`Failed to fetch section: ${sectionId}`);
     }
 
     return response.json();
 };
 
-export const getVideoBanners = async (page = "homepage") => {
-    const response = await fetch(
-        `${BASE_URL}/videoBanners?page=${page}`
-    );
+// export const getHeroData = async () => {
+//     const response = await fetch(`${BASE_URL}/hero-section`);
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch hero banners");
-    }
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch data");
+//     }
 
-    return response.json();
-};
+//     return response.json();
+// }
+
+// export const getAboutSectionContent = async () => {
+//     const response = await fetch(`${BASE_URL}/sections`);
+
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch data");
+//     }
+
+//     const data = await response.json();
+//     return data.about;
+// }
+
+// export const getServiceSectionContent = async () => {
+//     const response = await fetch(`${BASE_URL}/sections`);
+
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch data");
+//     }
+
+//     const data = await response.json();
+//     return data.services;
+// }
+
+// export const getProgramsSectionContent = async () => {
+//     const response = await fetch(`${BASE_URL}/sections`);
+
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch data");
+//     }
+
+//     const data = await response.json();
+//     return data.programs;
+// }
+
+// export const getHeroBanners = async (page) => {
+//     const response = await fetch(
+//         `${BASE_URL}/heroBanners?page=${page}`
+//     );
+
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch hero banners");
+//     }
+
+//     return response.json();
+// };
+
+// export const getVideoBanners = async (page = "homepage") => {
+//     const response = await fetch(
+//         `${BASE_URL}/videoBanners?page=${page}`
+//     );
+
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch hero banners");
+//     }
+
+//     return response.json();
+// };
 
 
-export const getContactSection = async () => {
-    const response = await fetch(`${BASE_URL}/sections`);
+// export const getContactSection = async () => {
+//     const response = await fetch(`${BASE_URL}/sections`);
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch contact section");
-    }
+//     if (!response.ok) {
+//         throw new Error("Failed to fetch contact section");
+//     }
 
-    const data = await response.json();
+//     const data = await response.json();
 
-    return data.contact;
-};
+//     return data.contact;
+// };
 
 
 

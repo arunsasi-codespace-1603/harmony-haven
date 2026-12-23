@@ -1,74 +1,85 @@
-import "./About.scss";
-import { useEffect, useState } from "react";
 
-import {
-    getHeroBanners,
-    getPageContent,
-} from "../../services/api";
+import "./About.scss";
+
+import { useEffect, useState } from "react";
+import { getPageContent } from "../../services/api";
 
 import AboutHero from "../../components/sections/about/AboutHero/AboutHero";
-import AboutOverView from "../../components/sections/about/AboutOverView/AboutOverView";
 import AboutValues from "../../components/sections/about/AboutValues/AboutValues";
 import WellnessGallery from "../../components/sections/about/WellnessGallery/WellnessGallery";
+import SectionOverview from "../../components/ui/SectionOverview/SectionOverview";
 
 const About = () => {
     const [pageAbout, setPageAbout] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
-        let isMounted = true;
+        const controller = new AbortController();
 
         const fetchPageData = async () => {
             try {
-                const [page] = await Promise.all([
-                    getPageContent("about"),
-                ]);
+                const data = await getPageContent("about", {
+                    signal: controller.signal,
+                });
 
-                if (isMounted) {
-                    setPageAbout(page);
-                }
+                setPageAbout(data);
             } catch (error) {
-                if (isMounted) {
-                    setError("Unable to load the About page.");
-                    console.error("Failed to fetch About page:", error);
-                }
+                if (error.name === "AbortError") return;
+
+                console.error("Failed to fetch About page:", error);
+                setError("Unable to load the About page.");
             } finally {
-                if (isMounted) {
-                    setLoading(false);
+                if (!controller.signal.aborted) {
+                    setIsLoading(false);
                 }
             }
         };
 
         fetchPageData();
 
-        return () => {
-            isMounted = false;
-        };
+        return () => controller.abort();
     }, []);
 
-    if (loading) {
-        return <main className="about-page">Loading...</main>;
+    if (isLoading) {
+        return (
+            <main className="about-page" aria-busy="true">
+                <p role="status">Loading About page...</p>
+            </main>
+        );
     }
 
-    if (error) {
-        return <main className="about-page">{error}</main>;
-    }
-
-    if (!pageAbout) {
-        return <main className="about-page">About page content unavailable.</main>;
+    if (error || !pageAbout) {
+        return (
+            <main className="about-page">
+                <p role="alert">
+                    {error || "About page content is unavailable."}
+                </p>
+            </main>
+        );
     }
 
     const sections = pageAbout.sections ?? {};
-    const imageGallery = pageAbout?.sections?.wellnessGallery?.items ?? [];
+    const galleryItems = sections.wellnessGallery?.items ?? [];
 
     return (
         <main className="about-page">
             <div className="page-container">
-                <AboutHero content={sections.hero} />
-                <AboutOverView content={sections.overview} />
-                <WellnessGallery content={imageGallery} />
-                <AboutValues content={sections.whyChooseUs} />
+                {sections.hero && (
+                    <AboutHero content={sections.hero} />
+                )}
+
+                {sections.overview && (
+                    <SectionOverview content={sections.overview} />
+                )}
+
+                {galleryItems.length > 0 && (
+                    <WellnessGallery content={galleryItems} />
+                )}
+
+                {sections.whyChooseUs && (
+                    <AboutValues content={sections.whyChooseUs} />
+                )}
             </div>
         </main>
     );

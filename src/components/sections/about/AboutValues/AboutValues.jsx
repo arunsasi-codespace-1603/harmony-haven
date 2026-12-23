@@ -5,11 +5,12 @@ import TagLine from "../../../ui/TagLine/TagLine";
 import ServiceCard from "../../../../components/ui/ServiceCard/ServiceCard";
 
 const AboutValues = ({ content }) => {
+
+    if (!content) return null;
+    const { eyebrow, tagline, description, image, imageAlt, items } = content;
     const coreValues = Array.isArray(content?.items)
         ? content.items
         : [];
-    if (!content) return null;
-
     return (
         <section className="about-values  section-padding">
             <div className="container-fluid">
@@ -18,26 +19,28 @@ const AboutValues = ({ content }) => {
 
                     <div className="about-values__content">
                         <div className="about-values__intro">
-                            <TagLine message={content.tagline} />
+                            {eyebrow && (
+                                <TagLine message={eyebrow} />
+                            )}
 
-                            {content.tagline && (
+                            {tagline && (
                                 <h1 className="about-values__title">
-                                    {content.title}
+                                    {tagline}
                                 </h1>
                             )}
 
-                            {content.description && (
+                            {description && (
                                 <p className="about-values__description">
-                                    {content.description}
+                                    {description}
                                 </p>
                             )}
                         </div>
 
-                        {content.image && (
+                        {image && (
                             <div className="about-values__media">
                                 <img
-                                    src={content.image}
-                                    alt={content.imageAlt || content.title || "About our values"}
+                                    src={image}
+                                    alt={imageAlt || "About our values"}
                                     className="about-values__image"
                                     loading="lazy"
                                 />
@@ -55,8 +58,6 @@ const AboutValues = ({ content }) => {
                         </div>
 
                     )}
-
-
                 </div>
             </div>
         </section>

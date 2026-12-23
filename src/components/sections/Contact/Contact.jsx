@@ -40,28 +40,22 @@ const Contact = () => {
     const [serverError, setServerError] = useState("");
 
     useEffect(() => {
-        let isMounted = true;
+        const controller = new AbortController();
 
         const fetchContact = async () => {
             try {
-                const data = await getContactSection();
-                const contactData = Array.isArray(data) ? data[0] : data;
+                const data = await getContactSection("contact", {
+                    signal: controller.signal,
+                });
 
-                if (isMounted) {
-                    setPageContact(contactData ?? null);
-
-                    if (!contactData) {
-                        setServerError("Contact content is unavailable.");
-                    }
-                }
+                setPageContact(data);
             } catch (error) {
-                console.error("Error fetching contact section:", error);
+                if (error.name === "AbortError") return;
 
-                if (isMounted) {
-                    setServerError("Unable to load contact content.");
-                }
+                console.error("Failed to fetch contact section:", error);
+                setServerError("Unable to load contact content.");
             } finally {
-                if (isMounted) {
+                if (!controller.signal.aborted) {
                     setIsLoading(false);
                 }
             }
@@ -69,9 +63,7 @@ const Contact = () => {
 
         fetchContact();
 
-        return () => {
-            isMounted = false;
-        };
+        return () => controller.abort();
     }, []);
 
     if (isLoading) {
@@ -96,28 +88,40 @@ const Contact = () => {
 
     if (!pageContact) return null;
 
+    const {
+        tagline,
+        heading,
+        description,
+        image,
+        imageAlt
+    } = pageContact;
+
     return (
-        <section className="contact">
+        <section className="contact section-padding">
             <div className="container">
                 <div className="contact__container">
                     <div className="contact__intro">
-                        <TagLine
-                            message={pageContact.tagline || "Get in touch"}
-                        />
+                        {tagline &&
+                            <TagLine message={tagline} />
+                        }
 
-                        <h2 className="contact__title">
-                            {pageContact.sectionTitle}
-                        </h2>
+                        {heading && (
+                            <h2 className="contact__title">
+                                {heading}
+                            </h2>
+                        )}
 
-                        <p className="contact__desc">
-                            {pageContact.sectionDescription}
-                        </p>
+                        {description && (
+                            <p className="contact__desc">
+                                {description}
+                            </p>
+                        )}
 
-                        {pageContact.sectionImage && (
+                        {image && (
                             <div className="contact__image">
                                 <img
-                                    src={pageContact.sectionImage}
-                                    alt={pageContact.sectionImageAlt || ""}
+                                    src={image}
+                                    alt={imageAlt || ""}
                                     loading="lazy"
                                 />
                             </div>
@@ -158,10 +162,14 @@ const Contact = () => {
                             </div>
                         </div>
 
-                        <button className="button-default" type="submit">
+                        <button
+                            className="button-default"
+                            type="submit"
+                        >
                             <span className="button-default__label">
                                 Send Message
                             </span>
+
                             <span className="button-default__icon">
                                 <ArrowRight size={18} aria-hidden="true" />
                             </span>

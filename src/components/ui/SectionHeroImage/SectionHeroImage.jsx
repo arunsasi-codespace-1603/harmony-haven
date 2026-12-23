@@ -2,13 +2,22 @@ import "./SectionHeroImage.scss";
 
 const SectionHeroImage = ({ content }) => {
     if (!content) return null;
+    const {
+        image,
+        imageAlt,
+        eyebrow,
+        tagline,
+        description
+    } = content;
+
+    console.log(content)
     return (
-        <section className="about-hero">
+        <section className="section-hero-image">
             <div className="container-fluid">
-                <div className="about-hero__image">
+                <div className="section-hero-image__image">
                     <img
-                        src={content.imageUrl}
-                        alt={content.id}
+                        src={image}
+                        alt={imageAlt || eyebrow}
                         loading="lazy" />
                 </div>
             </div>

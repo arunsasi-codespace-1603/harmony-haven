@@ -1,5 +1,5 @@
 import "./Booking.scss";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, MapPin, PhoneCall } from "lucide-react";
 
 import TagLine from "../../ui/TagLine/TagLine";
 const Booking = () => {
@@ -30,7 +30,7 @@ const Booking = () => {
                                 <div className="address">
                                     <div className="address__group">
                                         <div className="address__icon">
-                                            dsfds
+                                            <Mail size={18} />
                                         </div>
                                         <div className="address__label">
                                             themesflat@gmail.com
@@ -39,7 +39,7 @@ const Booking = () => {
 
                                     <div className="address__group">
                                         <div className="address__icon">
-                                            dsfds
+                                            <PhoneCall size={18} />
                                         </div>
                                         <div className="address__label">
                                             1-333-345-6868
@@ -48,7 +48,7 @@ const Booking = () => {
 
                                     <div className="address__group">
                                         <div className="address__icon">
-                                            dsfds
+                                            <MapPin size={18} />
                                         </div>
                                         <div className="address__label">
                                             101 E 129th St, East Chicago, IN 46312, US

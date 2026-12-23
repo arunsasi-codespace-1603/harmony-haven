@@ -2,7 +2,6 @@
 import "./Home.scss";
 
 import { useEffect, useState } from "react";
-
 import { getPageContent } from "../../services/api";
 
 import Hero from "../../components/ui/Hero/Hero";
@@ -11,6 +10,7 @@ import Services from "../../components/sections/Services/Services";
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Programs from "../../components/sections/Programs/Programs";
 import HeroBanner from "../../components/sections/HeroBanner/HeroBanner";
+import Contact from "../../components/sections/Contact/Contact";
 
 const Home = () => {
     const [pageContent, setPageContent] = useState(null);
@@ -46,22 +46,23 @@ const Home = () => {
 
     if (isLoading) {
         return (
-            <p className="page-loading" role="status">
-                Loading homepage...
-            </p>
+            <main className="page-loading" aria-busy="true">
+                <p role="status">Loading homepage...</p>
+            </main>
         );
     }
 
     if (error || !pageContent) {
         return (
-            <p className="page-error" role="alert">
-                {error || "Homepage content is unavailable."}
-            </p>
+            <main className="page-error">
+                <p role="alert">
+                    {error || "Homepage content is unavailable."}
+                </p>
+            </main>
         );
     }
 
     const sections = pageContent.sections ?? {};
-
     const videoBanners = sections.videoBanners ?? [];
     const heroBanners = sections.heroBanners ?? [];
 
@@ -76,7 +77,7 @@ const Home = () => {
     );
 
     return (
-        <main>
+        <main className="home-page">
             {sections.hero && (
                 <Hero content={sections.hero} />
             )}
@@ -103,6 +104,8 @@ const Home = () => {
                     position="align-left-bottom"
                 />
             )}
+
+            <Contact />
         </main>
     );
 };

@@ -6,44 +6,58 @@ const SectionOverview = ({ content }) => {
     if (!content) return null;
 
     const {
-        tagLine,
-        title,
-        sectionTitle,
-        sectionDescription
+        eyebrow,
+        tagline,
+        heading,
+        description,
     } = content;
 
+    const descriptions = Array.isArray(description)
+        ? description
+        : description
+            ? [description]
+            : [];
+
     return (
-        <section className="section-overview section-padding">
+        <section
+            className="section-overview section-padding"
+            aria-labelledby="section-overview-title"
+        >
             <div className="container-fluid">
                 <div className="section-overview__container">
                     <div className="section-overview__layout">
-
                         <div className="section-overview__block">
-                            {tagLine && (
-                                <TagLine message={tagLine} />
+                            {eyebrow && (
+                                <TagLine message={eyebrow} />
                             )}
 
-                            {title && (
+                            {tagline && (
                                 <h2 className="main-title">
-                                    {title}
+                                    {tagline}
                                 </h2>
                             )}
                         </div>
 
                         <div className="section-overview__content">
-                            {sectionTitle && (
-                                <h3 className="section-overview__title">
-                                    {sectionTitle}
+                            {heading && (
+                                <h3
+                                    id="section-overview-title"
+                                    className="section-overview__title"
+                                >
+                                    {heading}
                                 </h3>
                             )}
 
-                            {sectionDescription && (
+                            {descriptions.length > 0 && (
                                 <div className="section-overview__description">
-                                    <p>{sectionDescription}</p>
+                                    {descriptions.map((paragraph, index) => (
+                                        <p key={`${index}-${paragraph}`}>
+                                            {paragraph}
+                                        </p>
+                                    ))}
                                 </div>
                             )}
                         </div>
-
                     </div>
                 </div>
             </div>

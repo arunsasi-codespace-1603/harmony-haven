@@ -2,10 +2,12 @@
 import "./Services.scss";
 
 import { useEffect, useState } from "react";
-import SectionOverview from "../../components/ui/SectionOverview/SectionOverview";
+
 import { getPageContent } from "../../services/api";
+
+import SectionOverview from "../../components/ui/SectionOverview/SectionOverview";
 import SectionHeroImage from "../../components/ui/SectionHeroImage/SectionHeroImage";
-import ProgramsCard from "../../components/ui/ProgramCard/ProgramCard";
+import ProgramCard from "../../components/ui/ProgramCard/ProgramCard";
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Booking from "../../components/sections/Booking/Booking";
 
@@ -14,74 +16,91 @@ const Services = () => {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        let isMounted = true;
+        const controller = new AbortController();
 
-        const fetchPage = async () => {
+        const fetchServicesPage = async () => {
             try {
-                const page = await getPageContent("services");
+                const data = await getPageContent("services", {
+                    signal: controller.signal,
+                });
 
-                if (isMounted) {
-                    setPageService(page);
-                    setError("");
-                }
+                setPageService(data);
             } catch (error) {
-                if (isMounted) {
-                    setError("Unable to load the services page.");
-                    console.error("Failed to fetch services page:", error);
-                }
+                if (error.name === "AbortError") return;
+
+                console.error("Failed to fetch services page:", error);
+                setError("Unable to load the services page. Please try again.");
             }
         };
 
-        fetchPage();
+        fetchServicesPage();
 
-        return () => {
-            isMounted = false;
-        };
+        return () => controller.abort();
     }, []);
 
     if (error) {
         return (
-            <div className="page-container">
+            <main className="page-container">
                 <p role="alert">{error}</p>
-            </div>
+            </main>
         );
     }
 
     if (!pageService) {
         return (
-            <div className="page-container" aria-live="polite">
+            <main className="page-container" aria-live="polite">
                 <p>Loading services...</p>
-            </div>
+            </main>
         );
     }
 
-    const sections = pageService?.sections ?? {};
-    const overviewContent = sections.overview ?? {};
-    const servicesContent = sections.resources ?? {};
-    const videoContent = sections.videoBanner ?? {};
-    const serviceList = Array.isArray(servicesContent.items)
-        ? servicesContent.items
+    const sections = pageService.sections ?? {};
+
+    const {
+        hero,
+        overview,
+        resources,
+        videoBanner,
+    } = sections;
+
+    const services = Array.isArray(resources?.items)
+        ? resources.items
         : [];
-    console.log("Service list:", sections.hero);
+
     return (
         <main className="page-container">
+            {hero && (
+                <SectionHeroImage content={hero} />
+            )}
 
-            <SectionHeroImage content={sections.hero} />
-            <SectionOverview content={overviewContent} />
-            <section className="mental-health-resources  section-padding">
-                <div className="container-fluid">
-                    <div className="mental-health-resources__grid">
-                        {serviceList.map((service, index) => (
-                            <ProgramsCard
-                                key={service.id}
-                                content={service}
-                                number={index + 1}
-                            />
-                        ))}
+            {overview && (
+                <SectionOverview content={overview} />
+            )}
+
+            {services.length > 0 && (
+                <section
+                    id={resources.id ?? "our-services"}
+                    className="mental-health-resources section-padding"
+                    aria-label={resources.tagline ?? "Our services"}
+                >
+                    <div className="container-fluid">
+                        <div className="mental-health-resources__grid">
+                            {services.map((service, index) => (
+                                <ProgramCard
+                                    key={service.id ?? index}
+                                    content={service}
+                                    number={index + 1}
+                                />
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
-            <VideoBanner content={videoContent} />
+                </section>
+            )}
+
+            {videoBanner && videoBanner.isActive !== false && (
+                <VideoBanner content={videoBanner} />
+            )}
+
             <Booking />
         </main>
     );

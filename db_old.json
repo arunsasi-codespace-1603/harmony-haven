@@ -899,6 +899,259 @@
                     "buttonPath": "/booking"
                 }
             }
+        },
+        {
+            "id": "teen-support",
+            "title": "Teen Support",
+            "slug": "teen-support",
+            "sections": {
+                "hero": {
+                    "id": "teen-support-hero",
+                    "image": "/images/programs/teen.jpeg",
+                    "imageAlt": "A supportive counselling environment for teenagers"
+                },
+                "overview": {
+                    "id": "teen-support-overview",
+                    "eyebrow": "Teen Support",
+                    "tagline": "Compassion, awareness, and support for every young mind.",
+                    "heading": "Helping teenagers feel heard, understood, and supported.",
+                    "description": [
+                        "Growing up can bring emotional changes, academic pressure, friendship challenges, and uncertainty about the future. We aim to make mental health support more approachable by helping young people understand their feelings and explore positive ways forward."
+                    ]
+                },
+                "introduction": {
+                    "id": "teen-support-introduction",
+                    "eyebrow": "Understanding Young Minds",
+                    "tagline": "Every teenager deserves to feel heard.",
+                    "description": [
+                        "Growing up brings new experiences, changing emotions, and pressures from school, friendships, family, and social life.",
+                        "Teen Support provides a welcoming environment where young people can express themselves, explore their concerns, and discover helpful ways to manage everyday challenges."
+                    ],
+                    "image": "/images/service-details/teen-support/introduction.jpg",
+                    "imageAlt": "A young person talking with a trusted support professional"
+                },
+                "information": {
+                    "id": "teen-support-information",
+                    "focusAreas": [
+                        {
+                            "id": "managing-stress",
+                            "title": "Managing stress, anxiety, and emotional overwhelm"
+                        },
+                        {
+                            "id": "self-confidence",
+                            "title": "Improving self-awareness and self-confidence"
+                        },
+                        {
+                            "id": "emotional-expression",
+                            "title": "Understanding feelings and expressing emotions"
+                        },
+                        {
+                            "id": "life-transitions",
+                            "title": "Navigating school, friendships, and life changes"
+                        },
+                        {
+                            "id": "coping-strategies",
+                            "title": "Building healthier coping strategies"
+                        }
+                    ],
+                    "experiences": [
+                        {
+                            "id": "tailored-approach",
+                            "title": "A Personalised Approach",
+                            "description": "Support is shaped around each teenager's individual needs, concerns, preferences, and goals."
+                        },
+                        {
+                            "id": "safe-environment",
+                            "title": "A Supportive Environment",
+                            "description": "A welcoming, non-judgmental space where young people can explore their thoughts and feelings."
+                        },
+                        {
+                            "id": "family-understanding",
+                            "title": "Family Understanding",
+                            "description": "Where appropriate, families can explore ways to strengthen communication and provide positive support."
+                        }
+                    ],
+                    "outcomes": [
+                        {
+                            "id": "self-understanding",
+                            "title": "Develop greater self-understanding"
+                        },
+                        {
+                            "id": "daily-coping",
+                            "title": "Build practical tools for everyday challenges"
+                        },
+                        {
+                            "id": "emotional-regulation",
+                            "title": "Explore healthy ways to manage emotions"
+                        },
+                        {
+                            "id": "healthy-connections",
+                            "title": "Strengthen communication and relationships"
+                        },
+                        {
+                            "id": "personal-growth",
+                            "title": "Build confidence through personal growth"
+                        }
+                    ],
+                    "relatedServices": [
+                        {
+                            "id": "individual-counselling",
+                            "title": "Individual Counselling",
+                            "path": "/services/individual-counselling"
+                        },
+                        {
+                            "id": "couple-care",
+                            "title": "Couple Care",
+                            "path": "/services/couple-care"
+                        },
+                        {
+                            "id": "family-wellness",
+                            "title": "Family Wellness",
+                            "path": "/services/family-wellness"
+                        }
+                    ],
+                    "support": {
+                        "heading": "Need a Hand?",
+                        "description": "We're here to help you explore suitable support options for your teenager.",
+                        "phone": "",
+                        "email": "",
+                        "cta": {
+                            "label": "Contact Us",
+                            "path": "/contact"
+                        }
+                    }
+                },
+                "benefits": {
+                    "id": "teen-support-benefits",
+                    "eyebrow": "How It Can Help",
+                    "tagline": "Helping young people grow with confidence.",
+                    "description": "With appropriate support, teenagers can develop a better understanding of themselves and learn practical ways to navigate life's challenges.",
+                    "image": "/images/programs/teen.jpeg",
+                    "imageAlt": "A supportive conversation in a comfortable counselling room",
+                    "items": [
+                        {
+                            "id": "emotional-awareness",
+                            "title": "Emotional Awareness",
+                            "description": "Recognise feelings and learn constructive ways to express them.",
+                            "icon": "Heart"
+                        },
+                        {
+                            "id": "confidence",
+                            "title": "Confidence and Self-Esteem",
+                            "description": "Explore personal strengths and develop a healthier sense of self.",
+                            "icon": "Sprout"
+                        },
+                        {
+                            "id": "stress-management",
+                            "title": "Managing Everyday Stress",
+                            "description": "Discover practical strategies for dealing with school, relationships, and everyday pressures.",
+                            "icon": "Brain"
+                        },
+                        {
+                            "id": "healthy-relationships",
+                            "title": "Healthy Relationships",
+                            "description": "Develop communication skills and learn about boundaries, respect, and connection.",
+                            "icon": "UsersRound"
+                        }
+                    ]
+                },
+                "highlights": {
+                    "id": "teen-support-highlights",
+                    "eyebrow": "Our Approach",
+                    "tagline": "A space where young people belong.",
+                    "description": "We aim to create a welcoming and age-appropriate environment that respects each young person's experiences and individual needs.",
+                    "items": [
+                        {
+                            "id": "safe-expression",
+                            "title": "Open Expression",
+                            "description": "Encouraging teenagers to share their thoughts and feelings without judgement.",
+                            "icon": "MessageCircle"
+                        },
+                        {
+                            "id": "individual-needs",
+                            "title": "Individual Needs",
+                            "description": "Recognising that every young person's experiences and support needs are different.",
+                            "icon": "HeartHandshake"
+                        },
+                        {
+                            "id": "family-involvement",
+                            "title": "Family Understanding",
+                            "description": "Helping families explore supportive communication when appropriate.",
+                            "icon": "UsersRound"
+                        }
+                    ]
+                },
+                "process": {
+                    "id": "teen-support-process",
+                    "eyebrow": "What to Expect",
+                    "tagline": "Taking the first step together.",
+                    "description": "We begin by understanding the young person's needs and exploring suitable support options.",
+                    "items": [
+                        {
+                            "id": "initial-conversation",
+                            "number": "01",
+                            "title": "Initial Conversation",
+                            "description": "Discuss concerns, expectations, and the type of support being sought."
+                        },
+                        {
+                            "id": "understanding-needs",
+                            "number": "02",
+                            "title": "Understanding Needs",
+                            "description": "Explore individual concerns, preferences, and appropriate next steps."
+                        },
+                        {
+                            "id": "ongoing-support",
+                            "number": "03",
+                            "title": "Ongoing Support",
+                            "description": "Agree on a suitable approach and review progress together."
+                        }
+                    ]
+                },
+                "videoBanner": {
+                    "id": "teen-support-video",
+                    "eyebrow": "Every Voice Matters",
+                    "heading": "Growing through understanding and connection.",
+                    "video": {
+                        "src": "/video/video-banner-1.mp4",
+                        "poster": "/images/service-details/teen-support/video-poster.jpg",
+                        "alt": "An introduction to teen support and emotional well-being"
+                    },
+                    "controls": true,
+                    "isActive": true
+                },
+                "faqs": {
+                    "id": "teen-support-faqs",
+                    "eyebrow": "Common Questions",
+                    "tagline": "Frequently asked questions.",
+                    "items": [
+                        {
+                            "id": "who-is-teen-support-for",
+                            "question": "Who is Teen Support for?",
+                            "answer": "Teen Support is intended for teenagers who want help navigating emotions, friendships, school pressures, family relationships, or other everyday challenges."
+                        },
+                        {
+                            "id": "parent-involvement",
+                            "question": "Can parents or guardians be involved?",
+                            "answer": "Parent or guardian involvement depends on the young person's needs, age, applicable consent requirements, and the agreed support approach."
+                        },
+                        {
+                            "id": "confidentiality",
+                            "question": "Will conversations remain private?",
+                            "answer": "Privacy, confidentiality, and any safeguarding exceptions should be explained clearly before support begins."
+                        }
+                    ]
+                },
+                "cta": {
+                    "id": "teen-support-cta",
+                    "eyebrow": "A Brighter Path Forward",
+                    "heading": "Every young person deserves support.",
+                    "description": "Reach out to explore support options that respect your teenager's needs and experiences.",
+                    "cta": {
+                        "label": "Request a Consultation",
+                        "path": "/booking"
+                    }
+                }
+            }
         }
     ]
 }

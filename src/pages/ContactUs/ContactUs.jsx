@@ -3,83 +3,134 @@ import "./ContactUs.scss";
 
 import { useEffect, useState } from "react";
 
+import { getPageContent } from "../../services/api";
+
 import Contact from "../../components/sections/Contact/Contact";
 import SectionHeroImage from "../../components/ui/SectionHeroImage/SectionHeroImage";
-import { getPageContent } from "../../services/api";
 
 const ContactUs = () => {
     const [pageContact, setPageContact] = useState(null);
+    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchPage = async () => {
+        const controller = new AbortController();
+
+        const fetchContactPage = async () => {
             try {
-                const page = await getPageContent("contact");
-                setPageContact(page);
+                const data = await getPageContent("contact", {
+                    signal: controller.signal,
+                });
+
+                setPageContact(data);
             } catch (error) {
+                if (error.name === "AbortError") return;
+
                 console.error("Failed to fetch contact page:", error);
+                setError("Unable to load the contact page. Please try again.");
+            } finally {
+                if (!controller.signal.aborted) {
+                    setIsLoading(false);
+                }
             }
         };
 
-        fetchPage();
+        fetchContactPage();
+
+        return () => controller.abort();
     }, []);
 
-    // Extract contact information from the API response
-    const contactInfo = pageContact?.sections?.contactInfo;
-    const contactItems = contactInfo?.items ?? [];
-    const sectionHero = pageContact?.sections?.hero;
-    console.log(sectionHero)
+    if (isLoading) {
+        return (
+            <main className="contact-page page-container" aria-live="polite">
+                <p>Loading contact page...</p>
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="contact-page page-container">
+                <p role="alert">{error}</p>
+            </main>
+        );
+    }
+
+    const sections = pageContact?.sections ?? {};
+    const { hero, contactInfo } = sections;
+
+    const contactItems = Array.isArray(contactInfo?.items)
+        ? contactInfo.items
+        : [];
+
     return (
         <main className="contact-page">
             <div className="page-container">
+                {hero && <SectionHeroImage content={hero} />}
 
-                <SectionHeroImage content={sectionHero} />
                 {contactInfo && (
-                    <section className="contact-info">
+                    <section
+                        className="contact-info section-padding"
+                        aria-labelledby="contact-info-title"
+                    >
                         <div className="container">
-
                             {contactInfo.title && (
-                                <h2 className="contact-info__title">
+                                <h2
+                                    id="contact-info-title"
+                                    className="contact-info__title"
+                                >
                                     {contactInfo.title}
                                 </h2>
                             )}
 
-                            <div className="contact-info__grid">
-                                {contactItems.map((item) => (
-                                    <div
-                                        className="contact-info__column"
-                                        key={item.id}
-                                    >
-                                        <h3 className="contact-info__heading">
-                                            {item.title}
-                                        </h3>
+                            {contactItems.length > 0 && (
+                                <div className="contact-info__grid">
+                                    {contactItems.map((item, index) => (
+                                        <article
+                                            className="contact-info__column"
+                                            key={item.id ?? index}
+                                        >
+                                            {item.title && (
+                                                <h3 className="contact-info__heading">
+                                                    {item.title}
+                                                </h3>
+                                            )}
 
-                                        <div className="contact-info__details">
-                                            <div className="contact-info__label">
-                                                {item.label}
-                                            </div>
+                                            {(item.label || item.email) && (
+                                                <div className="contact-info__details">
+                                                    {item.label && (
+                                                        <div className="contact-info__label">
+                                                            {item.label}
+                                                        </div>
+                                                    )}
 
-                                            <div className="contact-info__value">
-                                                <a
-                                                    href={`mailto:${item.email}`}
-                                                    className="link-hover-line"
-                                                >
-                                                    {item.email}
-                                                </a>
-                                            </div>
-                                        </div>
+                                                    {item.email && (
+                                                        <div className="contact-info__value">
+                                                            <a
+                                                                href={`mailto:${item.email}`}
+                                                                className="link-hover-line"
+                                                            >
+                                                                {item.email}
+                                                            </a>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
 
-                                        <p className="contact-info__address">
-                                            {item.description}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-
+                                            {item.description && (
+                                                <p className="contact-info__address">
+                                                    {item.description}
+                                                </p>
+                                            )}
+                                        </article>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </section>
                 )}
-                <Contact />
 
+                <Contact />
             </div>
         </main>
     );
