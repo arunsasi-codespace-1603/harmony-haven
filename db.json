@@ -99,5 +99,87 @@
             ]
         },
         "copyright": "Harmony Haven Foundation. All rights reserved."
-    }
+    },
+    "pages": [
+        {
+            "id": "homepage",
+            "slug": "homepage",
+            "title": "Home Page",
+            "sections": {
+                "hero": {
+                    "id": "hero",
+                    "image": "/images/hero-image/hero-image.png",
+                    "imageAlt": "A supportive and welcoming environment",
+                    "heading": "Together for a Brighter Future",
+                    "description": "You don't have to face life's challenges alone. We're here to listen, support, and help you find your path to a healthier, happier mind.",
+                    "cta": {
+                        "label": "Join Our Community",
+                        "path": "/community"
+                    },
+                    "members": {
+                        "description": "100+ Wellness Experts",
+                        "avatars": [
+                            {
+                                "id": "avatar-1",
+                                "image": "/images/avatar/avatar-1.webp",
+                                "alt": "Wellness expert"
+                            },
+                            {
+                                "id": "avatar-2",
+                                "image": "/images/avatar/avatar-2.webp",
+                                "alt": "Wellness expert"
+                            },
+                            {
+                                "id": "avatar-3",
+                                "image": "/images/avatar/avatar-3.webp",
+                                "alt": "Wellness expert"
+                            }
+                        ]
+                    },
+                    "officialPartners": {
+                        "heading": "Our Trusted Partners",
+                        "items": [
+                            {
+                                "id": "partner-1",
+                                "name": "Partner 1",
+                                "logo": "/images/partners/partner-1.png",
+                                "logoAlt": "Partner 1 logo"
+                            },
+                            {
+                                "id": "partner-2",
+                                "name": "Partner 2",
+                                "logo": "/images/partners/partner-2.png",
+                                "logoAlt": "Partner 2 logo"
+                            },
+                            {
+                                "id": "partner-3",
+                                "name": "Partner 3",
+                                "logo": "/images/partners/partner-3.png",
+                                "logoAlt": "Partner 3 logo"
+                            },
+                            {
+                                "id": "partner-4",
+                                "name": "Partner 4",
+                                "logo": "/images/partners/partner-4.png",
+                                "logoAlt": "Partner 4 logo"
+                            }
+                        ]
+                    },
+                    "featureMedia": {
+                        "backgroundImage": "/images/hero-image/hero-image.png",
+                        "backgroundImageAlt": "A calm and welcoming wellness environment",
+                        "card": {
+                            "icon": "Heart",
+                            "title": "Dedicated Team",
+                            "description": "Our compassionate team is here to listen and guide you.",
+                            "cta": {
+                                "label": "Talk to Experts",
+                                "path": "/team"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
 }

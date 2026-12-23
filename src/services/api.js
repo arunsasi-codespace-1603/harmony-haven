@@ -24,6 +24,20 @@ export const getFooter = async () => {
     return response.json();
 }
 
+// Fetch Pages
+export const getPageContent = async (pageId) => {
+    const response = await fetch(
+        `${BASE_URL}/pages/${pageId}`
+    );
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ${pageId} page`);
+    }
+
+    return response.json();
+};
+
+
 export const getHeroData = async () => {
     const response = await fetch(`${BASE_URL}/hero-section`);
 
@@ -105,17 +119,6 @@ export const getContactSection = async () => {
 };
 
 
-export const getPageContent = async (pageId) => {
-    const response = await fetch(
-        `${BASE_URL}/pages/${pageId}`
-    );
-
-    if (!response.ok) {
-        throw new Error(`Failed to fetch ${pageId} page`);
-    }
-
-    return response.json();
-};
 
 export const getDetailsPage = async (pageSlug) => {
     const response = await fetch(

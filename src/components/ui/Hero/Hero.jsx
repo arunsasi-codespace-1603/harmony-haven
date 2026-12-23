@@ -1,122 +1,25 @@
-import "./Hero.scss";
-import * as LucideIcons from "lucide-react";
 
-import { useEffect, useState } from "react";
+import { ArrowRight, Heart } from "lucide-react";
 import { Link } from "react-router";
+import "./Hero.scss";
 
-import { getHeroData } from "../../../services/api";
+const Hero = ({ content }) => {
+    if (!content) return null;
 
-const allowedIcons = {
-    Heart: LucideIcons.Heart,
-    Users: LucideIcons.Users,
-    HandHeart: LucideIcons.HandHeart,
-};
+    const {
+        image,
+        imageAlt,
+        heading,
+        description,
+        cta,
+        members,
+        officialPartners,
+        featureMedia,
+    } = content;
 
-const Hero = () => {
-    const [heroData, setHeroData] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        let isMounted = true;
-
-        const fetchHeroContent = async () => {
-            try {
-                const response = await getHeroData();
-
-                if (!isMounted) return;
-
-                if (!response || typeof response !== "object") {
-                    throw new Error("Invalid hero response");
-                }
-
-                setHeroData(response);
-            } catch {
-                if (isMounted) {
-                    setError(
-                        "Unable to load the hero content. Please try again later."
-                    );
-                }
-            } finally {
-                if (isMounted) {
-                    setIsLoading(false);
-                }
-            }
-        };
-
-        fetchHeroContent();
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
-
-    if (isLoading) {
-        return (
-            <section className="hero-area" aria-busy="true">
-                <div className="container-fluid">
-                    <p role="status">Loading hero content...</p>
-                </div>
-            </section>
-        );
-    }
-
-    if (error) {
-        return (
-            <section className="hero-area">
-                <div className="container-fluid">
-                    <p role="alert">{error}</p>
-                </div>
-            </section>
-        );
-    }
-
-    if (!heroData) {
-        return null;
-    }
-
-    const members = heroData.members;
-    const heroContent = heroData.heroContent;
-    const officialPartners = heroData.officialPartners;
-    const featureMediaBlock = heroData.featureMedia;
-
-    const avatars = Array.isArray(members?.avatar)
-        ? members.avatar.filter(
-            (avatar) => avatar && typeof avatar.src === "string" && avatar.src
-        )
-        : [];
-
-    const partnersList = Array.isArray(officialPartners?.partners)
-        ? officialPartners.partners.filter(
-            (partner) =>
-                partner &&
-                typeof partner.logo === "string" &&
-                partner.logo
-        )
-        : [];
-
-    const Icon =
-        allowedIcons[featureMediaBlock?.cardIcon] || LucideIcons.Heart;
-
-    const cta = heroContent?.ctaButton;
-
-    const hasCta = Boolean(
-        cta?.label &&
-        typeof cta.label === "string" &&
-        cta?.link &&
-        typeof cta.link === "string"
-    );
-
-    const hasCardLink = Boolean(
-        featureMediaBlock?.cardLinkUrl &&
-        typeof featureMediaBlock.cardLinkUrl === "string" &&
-        featureMediaBlock?.cardLinkText &&
-        typeof featureMediaBlock.cardLinkText === "string"
-    );
-
-    const hasFeatureImage =
-        typeof featureMediaBlock?.backgroundImage === "string" &&
-        featureMediaBlock.backgroundImage.trim() !== "";
+    const avatars = members?.avatars ?? [];
+    const partners = officialPartners?.items ?? [];
+    const featureCard = featureMedia?.card;
 
     return (
         <section className="hero-area">
@@ -124,21 +27,19 @@ const Hero = () => {
                 <div className="hero-area__container">
                     <div className="hero-area__content">
                         <div className="hero-area__main">
+
+                            {/* Community members */}
                             {members && (
                                 <div className="members">
                                     {avatars.length > 0 && (
                                         <div className="members__group">
-                                            {avatars.map((avatar, index) => (
+                                            {avatars.map((avatar) => (
                                                 <div
-                                                    key={
-                                                        avatar.id ??
-                                                        avatar.src ??
-                                                        index
-                                                    }
+                                                    key={avatar.id}
                                                     className="members__avatar"
                                                 >
                                                     <img
-                                                        src={avatar.src}
+                                                        src={avatar.image}
                                                         alt={avatar.alt || ""}
                                                         loading="lazy"
                                                     />
@@ -148,30 +49,30 @@ const Hero = () => {
                                     )}
 
                                     {members.description && (
-                                        <div className="members__desc">
+                                        <p className="members__desc">
                                             {members.description}
-                                        </div>
+                                        </p>
                                     )}
                                 </div>
                             )}
 
-                            {heroContent?.heading && (
+                            {/* Hero heading */}
+                            {heading && (
                                 <h1 className="hero-area__header">
-                                    <span className="d-block">
-                                        {heroContent.heading}
-                                    </span>
+                                    {heading}
                                 </h1>
                             )}
 
-                            {heroContent?.subheading && (
-                                <div className="hero-area__info">
-                                    {heroContent.subheading}
-                                </div>
+                            {description && (
+                                <p className="hero-area__info">
+                                    {description}
+                                </p>
                             )}
 
-                            {hasCta && (
+                            {/* Primary CTA */}
+                            {cta?.label && cta?.path && (
                                 <Link
-                                    to={cta.link}
+                                    to={cta.path}
                                     className="button-default"
                                 >
                                     <span className="button-default__label">
@@ -179,8 +80,8 @@ const Hero = () => {
                                     </span>
 
                                     <span className="button-default__icon">
-                                        <LucideIcons.ArrowRight
-                                            size={18}
+                                        <ArrowRight
+                                            size={22}
                                             aria-hidden="true"
                                         />
                                     </span>
@@ -188,82 +89,80 @@ const Hero = () => {
                             )}
                         </div>
 
-                        {partnersList.length > 0 && (
+                        {/* Official partners */}
+                        {officialPartners && (
                             <div className="partners">
-                                {officialPartners?.partnersHeading && (
+                                {officialPartners.heading && (
                                     <h2 className="partners__title">
-                                        {officialPartners.partnersHeading}
+                                        {officialPartners.heading}
                                     </h2>
                                 )}
 
-                                <div className="partners-list">
-                                    {partnersList.map((partner, index) => (
-                                        <div
-                                            key={
-                                                partner.id ??
-                                                partner.logo ??
-                                                index
-                                            }
-                                            className="partners-list__grid"
-                                        >
-                                            <div className="partners-list__image">
-                                                <img
-                                                    src={partner.logo}
-                                                    alt={partner.name || ""}
-                                                    loading="lazy"
-                                                />
+                                {partners.length > 0 && (
+                                    <div className="partners-list">
+                                        {partners.map((partner) => (
+                                            <div
+                                                key={partner.id}
+                                                className="partners-list__grid"
+                                            >
+                                                <div className="partners-list__image">
+                                                    <img
+                                                        src={partner.logo}
+                                                        alt={partner.logoAlt || `${partner.name} logo`}
+                                                        loading="lazy"
+                                                    />
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>
 
-                    {hasFeatureImage && (
+                    {/* Feature media */}
+                    {featureMedia?.backgroundImage && (
                         <div className="hero-image">
                             <div className="hero-image__gallery">
                                 <img
-                                    src={featureMediaBlock.backgroundImage}
-                                    alt={featureMediaBlock.imageAlt || ""}
+                                    src={featureMedia.backgroundImage}
+                                    alt={featureMedia.backgroundImageAlt || ""}
                                     fetchPriority="high"
                                 />
 
-                                {featureMediaBlock.cardTitle && (
+                                {featureCard && (
                                     <div className="hero-image__overlay">
                                         <div className="team">
                                             <div className="team__icon">
-                                                <Icon
+                                                <Heart
                                                     size={24}
-                                                    strokeWidth={1.8}
                                                     aria-hidden="true"
                                                 />
                                             </div>
 
-                                            <h2 className="team__title">
-                                                {featureMediaBlock.cardTitle}
-                                            </h2>
+                                            {featureCard.title && (
+                                                <h2 className="team__title">
+                                                    {featureCard.title}
+                                                </h2>
+                                            )}
 
-                                            {featureMediaBlock.cardDescription && (
+                                            {featureCard.description && (
                                                 <p className="team__text">
-                                                    {featureMediaBlock.cardDescription}
+                                                    {featureCard.description}
                                                 </p>
                                             )}
 
-                                            {hasCardLink && (
-                                                <div className="team__link">
-                                                    <Link
-                                                        to={
-                                                            featureMediaBlock.cardLinkUrl
-                                                        }
-                                                        className="link-hover"
-                                                    >
-                                                        {
-                                                            featureMediaBlock.cardLinkText
-                                                        }
-                                                    </Link>
-                                                </div>
-                                            )}
+                                            {featureCard.cta?.label &&
+                                                featureCard.cta?.path && (
+                                                    <div className="team__link">
+                                                        <Link
+                                                            to={featureCard.cta.path}
+                                                            className="link-hover"
+                                                        >
+                                                            {featureCard.cta.label}
+                                                        </Link>
+                                                    </div>
+                                                )}
                                         </div>
                                     </div>
                                 )}

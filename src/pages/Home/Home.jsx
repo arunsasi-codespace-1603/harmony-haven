@@ -1,108 +1,64 @@
 import "./Home.scss";
+
 import { useEffect, useState } from "react";
-
+import { data, Link } from "react-router";
 import Hero from "../../components/ui/Hero/Hero";
-import IntroAbout from "../../components/sections/IntroAbout/IntroAbout";
-import Services from "../../components/sections/Services/Services";
-import HeroBanner from "../../components/sections/HeroBanner/HeroBanner";
-import Programs from "../../components/sections/Programs/Programs";
-import Contact from "../../components/sections/Contact/Contact";
-import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
-
-import {
-    getHeroBanners,
-    getVideoBanners,
-} from "../../services/api";
+import { getPageContent } from "../../services/api";
 
 const Home = () => {
-    const [banners, setBanners] = useState([]);
-    const [videoBanners, setVideoBanners] = useState([]);
-    const [serverError, setServerError] = useState("");
+    const [pageContent, setPageContent] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         let isMounted = true;
 
-        const fetchPageBanners = async () => {
-            const results = await Promise.allSettled([
-                getHeroBanners("homepage"),
-                getVideoBanners("homepage"),
-            ]);
+        const fetchPageContent = async () => {
+            try {
+                const pageData = await getPageContent("homepage");
 
-            if (!isMounted) return;
-
-            const [heroResult, videoResult] = results;
-
-            if (heroResult.status === "fulfilled") {
-                setBanners(
-                    Array.isArray(heroResult.value)
-                        ? heroResult.value
-                        : []
-                );
-            } else {
-                console.error(
-                    "Error fetching hero banners:",
-                    heroResult.reason
-                );
-            }
-
-            if (videoResult.status === "fulfilled") {
-                setVideoBanners(
-                    Array.isArray(videoResult.value)
-                        ? videoResult.value
-                        : []
-                );
-            } else {
-                console.error(
-                    "Error fetching video banners:",
-                    videoResult.reason
-                );
-            }
-
-            if (
-                heroResult.status === "rejected" &&
-                videoResult.status === "rejected"
-            ) {
-                setServerError("Unable to load page banners.");
+                if (isMounted) {
+                    setPageContent(pageData);
+                }
+            } catch (error) {
+                if (isMounted) {
+                    setError("Failed to load homepage content.");
+                    console.error("Failed to fetch homepage:", error);
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
             }
         };
 
-        fetchPageBanners();
+        fetchPageContent();
 
         return () => {
             isMounted = false;
         };
     }, []);
 
-    const heroBanner = banners.find(
-        (banner) => banner.position === "hero"
-    );
+    if (isLoading) {
+        return <p className="page-loading">Loading homepage...</p>;
+    }
 
-    const videoBanner = videoBanners.find(
-        (banner) => banner.position === "hero"
-    );
+    if (error || !pageContent) {
+        return (
+            <p role="alert">
+                {error || "Homepage content is unavailable."}
+            </p>
+        );
+    }
+
+    const sections = pageContent.sections || {};
 
     return (
-        <>
-            {serverError && (
-                <p role="alert">{serverError}</p>
+        <main>
+            {sections.hero && (
+                <Hero content={sections.hero} />
             )}
-            <Hero />
-            <IntroAbout />
-            <Services />
-            {videoBanner && (
-                <VideoBanner content={videoBanner} />
-            )}
-            <Programs />
-
-            {heroBanner && (
-                <HeroBanner
-                    content={heroBanner}
-                    position="align-left-bottom"
-                />
-            )}
-            <Contact />
-        </>
+        </main>
     );
 };
-
 export default Home;
