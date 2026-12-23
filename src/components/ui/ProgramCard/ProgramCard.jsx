@@ -6,18 +6,14 @@ const ProgramCard = ({ content, number }) => {
     if (!content) return null;
 
     const {
-        // image,
-        // title,
-        // description,
         title,
         description,
         image,
         imageAlt,
-        path,
-        pathText
+        cta
 
     } = content;
-    console.log(path)
+
     return (
         <article className="program-card">
             {number != null && (
@@ -48,13 +44,13 @@ const ProgramCard = ({ content, number }) => {
                         {description}
                     </p>
                 )}
-                {path && (
+                {cta.path && (
                     <div className="program-card__link">
                         <Link
-                            to={path}
-                            className="link-hover-line"
+                            to={cta.path}
+                            className="link-hover"
                         >
-                            {pathText}
+                            {cta.label}
                         </Link>
                     </div>
                 )}

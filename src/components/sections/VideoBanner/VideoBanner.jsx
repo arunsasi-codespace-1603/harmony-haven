@@ -11,51 +11,57 @@ const VideoBanner = ({ content }) => {
     const [isPlaying, setIsPlaying] = useState(false);
     const [videoError, setVideoError] = useState(false);
 
-    if (!content) return null;
+    if (!content?.video?.src) return null;
 
     const {
-        videoUrl,
-        posterImage,
-        videoAlt,
-        showControls = true,
+        heading,
+        video,
+        controls = true,
     } = content;
 
+    const {
+        src,
+        poster,
+        alt,
+    } = video;
+
     const handlePlayPause = async () => {
-        const video = videoRef.current;
+        const element = videoRef.current;
 
-        if (!video) return;
+        if (!element) return;
 
-        if (video.paused) {
+        if (element.paused) {
             try {
-                await video.play();
+                await element.play();
             } catch (error) {
                 console.error("Unable to play video:", error);
                 setIsPlaying(false);
             }
         } else {
-            video.pause();
+            element.pause();
         }
     };
 
     const handleMuteToggle = () => {
-        const video = videoRef.current;
+        const element = videoRef.current;
 
-        if (!video) return;
+        if (!element) return;
 
-        video.muted = !video.muted;
-        setIsMuted(video.muted);
+        element.muted = !element.muted;
+        setIsMuted(element.muted);
     };
 
     const handleVideoError = () => {
         setVideoError(true);
         setIsPlaying(false);
-        console.error("Unable to load video:", videoUrl);
+        console.error("Unable to load video:", src);
     };
 
-    if (!videoUrl) return null;
-
     return (
-        <section className="video-banner">
+        <section
+            className="video-banner"
+            aria-label={heading || "Wellness video banner"}
+        >
             {!videoError ? (
                 <video
                     ref={videoRef}
@@ -65,8 +71,8 @@ const VideoBanner = ({ content }) => {
                     muted={isMuted}
                     playsInline
                     preload="metadata"
-                    poster={posterImage || undefined}
-                    aria-label={videoAlt || "Wellness video"}
+                    poster={poster || undefined}
+                    aria-label={alt || heading || "Wellness video"}
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
                     onVolumeChange={(event) =>
@@ -74,15 +80,15 @@ const VideoBanner = ({ content }) => {
                     }
                     onError={handleVideoError}
                 >
-                    <source src={videoUrl} type="video/mp4" />
+                    <source src={src} type="video/mp4" />
                     Your browser does not support HTML video.
                 </video>
             ) : (
-                posterImage && (
+                poster && (
                     <img
                         className="video-banner__media"
-                        src={posterImage}
-                        alt={videoAlt || ""}
+                        src={poster}
+                        alt={alt || ""}
                     />
                 )
             )}
@@ -92,7 +98,7 @@ const VideoBanner = ({ content }) => {
                 aria-hidden="true"
             />
 
-            {showControls && !videoError && (
+            {controls && !videoError && (
                 <div className="button-controls">
                     <button
                         type="button"

@@ -178,7 +178,166 @@
                             }
                         }
                     }
-                }
+                },
+                "about": {
+                    "id": "about-section",
+                    "eyebrow": "About Us",
+                    "tagline": "A gentler way forward",
+                    "heading": "Your journey to feeling better starts here.",
+                    "description": [
+                        "Life can feel overwhelming sometimes. You deserve a place where you can pause, feel understood, and find the support you need.",
+                        "We’re here to make mental wellness feel more approachable through thoughtful guidance, meaningful connections, and care that meets you where you are."
+                    ]
+                },
+                "services": {
+                    "id": "services-section",
+                    "eyebrow": "Our Community",
+                    "tagline": "Small Steps. Meaningful Change.",
+                    "heading": "Find your way to make a difference",
+                    "description": "Whether you're seeking support or hoping to make a difference, there's a place for you here. Together, we can create a more understanding and compassionate approach to mental wellness.",
+                    "image": "/images/services/service-image.png",
+                    "items": [
+                        {
+                            "id": "donate",
+                            "title": "Make a Difference",
+                            "subtitle": "Donate",
+                            "icon": "HandHeart",
+                            "description": "Your kindness can help someone access the support they need. Every contribution helps create more opportunities for care, connection, and hope.",
+                            "cta": {
+                                "label": "Donate Now",
+                                "path": "/donate"
+                            }
+                        },
+                        {
+                            "id": "join-community",
+                            "title": "Be Part of Something Good",
+                            "subtitle": "Join Our Community",
+                            "icon": "UsersRound",
+                            "description": "Bring your ideas, skills, and compassion to a community that believes everyone deserves to feel supported and understood.",
+                            "cta": {
+                                "label": "Join Our Community",
+                                "path": "/community"
+                            }
+                        },
+                        {
+                            "id": "confidential-support",
+                            "title": "Talk Without Fear",
+                            "subtitle": "Confidential Support",
+                            "icon": "MessageCircle",
+                            "description": "Sometimes, sharing what's on your mind is a meaningful first step. Connect with a trained support person in a welcoming, non-judgmental space.",
+                            "cta": {
+                                "label": "Start a Conversation",
+                                "path": "/support"
+                            }
+                        },
+                        {
+                            "id": "professional-guidance",
+                            "title": "Get Professional Guidance",
+                            "subtitle": "Meet a Therapist",
+                            "icon": "Stethoscope",
+                            "description": "You deserve care that considers your individual needs. Connect with a qualified mental health professional to explore suitable treatment and support options.",
+                            "cta": {
+                                "label": "Explore Your Options",
+                                "path": "/guidance"
+                            }
+                        }
+                    ]
+                },
+                "videoBanners": [
+                    {
+                        "id": "homepage-hero-video",
+                        "page": "homepage",
+                        "position": "hero",
+                        "heading": "Growing through understanding and connection.",
+                        "video": {
+                            "src": "/video/video-banner-1.mp4",
+                            "poster": "/images/service-details/teen-support/video-poster.jpg",
+                            "alt": "An introduction to teen support and emotional well-being"
+                        },
+                        "controls": true
+                    }
+                ],
+                "programs": {
+                    "id": "programs-section",
+                    "eyebrow": "Find Your Support",
+                    "tagline": "Support for Every Stage",
+                    "description": "We combine expertise and empathy to help individuals, couples, and families navigate mental health with confidence and hope.",
+                    "items": [
+                        {
+                            "id": "teen-support",
+                            "title": "Teen Support",
+                            "description": "A safe, understanding space to navigate emotions, relationships, school, and life's transitions.",
+                            "image": "/images/programs/teen.jpeg",
+                            "imageAlt": "Support and guidance for teenagers",
+                            "cta": {
+                                "label": "Explore Teen Support",
+                                "path": "/services/teen-support"
+                            }
+                        },
+                        {
+                            "id": "couples-care",
+                            "title": "Couples & Relationship Care",
+                            "description": "Build stronger connections through open communication, mutual understanding, and guided support.",
+                            "image": "/images/programs/couple.jpeg",
+                            "imageAlt": "Couples building healthier relationships",
+                            "cta": {
+                                "label": "Explore Couples Care",
+                                "path": "/services/couples-care"
+                            }
+                        },
+                        {
+                            "id": "individual-counselling",
+                            "title": "Individual Counselling",
+                            "description": "Explore your thoughts and feelings in a supportive space where your experiences matter.",
+                            "image": "/images/programs/individual.jpeg",
+                            "imageAlt": "Individual counselling in a supportive environment",
+                            "cta": {
+                                "label": "Explore Counselling",
+                                "path": "/services/individual-counselling"
+                            }
+                        },
+                        {
+                            "id": "family-wellness",
+                            "title": "Family Wellness",
+                            "description": "Strengthen family relationships with practical guidance, empathy, and healthier ways to communicate.",
+                            "image": "/images/programs/family.jpeg",
+                            "imageAlt": "Family wellness and communication support",
+                            "cta": {
+                                "label": "Explore Family Wellness",
+                                "path": "/services/family-wellness"
+                            }
+                        }
+                    ]
+                },
+                "heroBanners": [
+                    {
+                        "id": "homepage-hero",
+                        "page": "homepage",
+                        "position": "hero",
+                        "title": "Together for a Brighter Future",
+                        "subtitle": "Your journey to better mental wellbeing starts here.",
+                        "image": "/images/hero/hero-1.webp",
+                        "imageAlt": "A welcoming environment that inspires hope and emotional wellbeing"
+                    },
+                    {
+                        "id": "homepage-about-bottom",
+                        "page": "homepage",
+                        "position": "about-bottom",
+                        "title": "You Don't Have to Face It Alone",
+                        "subtitle": "Find support and take the next step towards wellbeing.",
+                        "image": "/images/hero/hero-home-2.jpeg",
+                        "imageAlt": "A calm and supportive environment for mental wellbeing"
+                    },
+                    {
+                        "id": "aboutpage-hero",
+                        "page": "aboutpage",
+                        "position": "hero",
+                        "title": "Your Wellbeing Matters",
+                        "subtitle": "Explore the support that's right for you.",
+                        "image": "/images/hero/hero-home-2.jpeg",
+                        "imageAlt": "A peaceful setting that reflects care and emotional wellbeing"
+                    }
+                ]
             }
         }
     ]

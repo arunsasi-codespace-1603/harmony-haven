@@ -1,32 +1,39 @@
+
 import "./Home.scss";
 
 import { useEffect, useState } from "react";
-import { data, Link } from "react-router";
-import Hero from "../../components/ui/Hero/Hero";
+
 import { getPageContent } from "../../services/api";
+
+import Hero from "../../components/ui/Hero/Hero";
+import IntroAbout from "../../components/sections/IntroAbout/IntroAbout";
+import Services from "../../components/sections/Services/Services";
+import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
+import Programs from "../../components/sections/Programs/Programs";
+import HeroBanner from "../../components/sections/HeroBanner/HeroBanner";
 
 const Home = () => {
     const [pageContent, setPageContent] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState("");
 
     useEffect(() => {
-        let isMounted = true;
+        const controller = new AbortController();
 
         const fetchPageContent = async () => {
             try {
-                const pageData = await getPageContent("homepage");
+                const data = await getPageContent("homepage", {
+                    signal: controller.signal,
+                });
 
-                if (isMounted) {
-                    setPageContent(pageData);
-                }
+                setPageContent(data);
             } catch (error) {
-                if (isMounted) {
-                    setError("Failed to load homepage content.");
-                    console.error("Failed to fetch homepage:", error);
-                }
+                if (error.name === "AbortError") return;
+
+                console.error("Failed to fetch homepage:", error);
+                setError("Failed to load homepage content.");
             } finally {
-                if (isMounted) {
+                if (!controller.signal.aborted) {
                     setIsLoading(false);
                 }
             }
@@ -34,31 +41,70 @@ const Home = () => {
 
         fetchPageContent();
 
-        return () => {
-            isMounted = false;
-        };
+        return () => controller.abort();
     }, []);
 
     if (isLoading) {
-        return <p className="page-loading">Loading homepage...</p>;
+        return (
+            <p className="page-loading" role="status">
+                Loading homepage...
+            </p>
+        );
     }
 
     if (error || !pageContent) {
         return (
-            <p role="alert">
+            <p className="page-error" role="alert">
                 {error || "Homepage content is unavailable."}
             </p>
         );
     }
 
-    const sections = pageContent.sections || {};
+    const sections = pageContent.sections ?? {};
+
+    const videoBanners = sections.videoBanners ?? [];
+    const heroBanners = sections.heroBanners ?? [];
+
+    const heroVideo = videoBanners.find(
+        (banner) => banner.position === "hero"
+    );
+
+    const homepageHeroBanner = heroBanners.find(
+        (banner) =>
+            banner.page === "homepage" &&
+            banner.position === "about-bottom"
+    );
 
     return (
         <main>
             {sections.hero && (
                 <Hero content={sections.hero} />
             )}
+
+            {sections.about && (
+                <IntroAbout content={sections.about} />
+            )}
+
+            {sections.services && (
+                <Services content={sections.services} />
+            )}
+
+            {heroVideo && (
+                <VideoBanner content={heroVideo} />
+            )}
+
+            {sections.programs && (
+                <Programs content={sections.programs} />
+            )}
+
+            {homepageHeroBanner && (
+                <HeroBanner
+                    content={homepageHeroBanner}
+                    position="align-left-bottom"
+                />
+            )}
         </main>
     );
 };
+
 export default Home;

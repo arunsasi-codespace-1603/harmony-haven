@@ -1,115 +1,58 @@
-import { getAboutSectionContent } from "../../../services/api";
-import TagLine from "../../ui/TagLine/TagLine";
+
 import "./IntroAbout.scss";
 
-import { useEffect, useState } from "react";
-const IntroAbout = () => {
-    const [aboutPage, setAboutPage] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [serverError, setServerError] = useState("");
+import TagLine from "../../ui/TagLine/TagLine";
 
-    useEffect(() => {
-        let isMounted = true;
-        const fetchPageContent = async () => {
-            try {
-                const pageContent = await getAboutSectionContent();
-                if (isMounted) {
-                    setAboutPage(pageContent);
-                }
-            } catch (error) {
-                console.error("Error fetching About section:", error);
-                if (isMounted) {
-                    setServerError("Unable to load content.");
-                }
-            } finally {
-                if (isMounted) {
-                    setIsLoading(false);
-                }
-            }
-        }
-        fetchPageContent();
+const IntroAbout = ({ content }) => {
+    if (!content) return null;
 
-        return () => {
-            isMounted = false;
-        };
-    }, []);
-
-
-    if (isLoading) {
-        return (
-            <section className="about" aria-busy="true">
-                <div className="container-fluid">
-                    <p role="status">Loading About section...</p>
-                </div>
-            </section>
-        );
-    }
-
-    if (serverError) {
-        return (
-            <section className="about">
-                <div className="container-fluid">
-                    <p role="alert">{serverError}</p>
-                </div>
-            </section>
-        );
-    }
-
-    if (
-        !aboutPage ||
-        typeof aboutPage !== "object" ||
-        Object.keys(aboutPage).length === 0
-    ) {
-        return null;
-    }
-
-    const sectionTag = aboutPage.mainTag;
-    const descriptionParagraph = Array.isArray(
-        aboutPage.sectionDescription
-    )
-        ? aboutPage.sectionDescription
-        : [];
+    const {
+        eyebrow,
+        tagline,
+        heading,
+        description = [],
+    } = content;
 
     return (
-        <section className="section-heading intro-about">
+        <section className="section-heading section-padding">
             <div className="container-fluid">
                 <div className="section-heading__container">
-                    <div className="section-heading__caption">
 
-                        {sectionTag && (
-                            <TagLine message={sectionTag} />
+                    <div className="section-heading__caption">
+                        {eyebrow && (
+                            <TagLine message={eyebrow} />
                         )}
 
-                        {aboutPage.mainTitle && (
+                        {tagline && (
                             <h2 className="main-title">
-                                {aboutPage.mainTitle}
+                                {tagline}
                             </h2>
                         )}
-
                     </div>
 
                     <div className="section-heading__content">
                         <div className="intro-about__content">
-
-                            {aboutPage.sectionTitle && (
+                            {heading && (
                                 <h3 className="intro-about__title">
-                                    {aboutPage.sectionTitle}
+                                    {heading}
                                 </h3>
                             )}
 
-                            {descriptionParagraph.map((para, index) => (
+                            {description.map((paragraph, index) => (
                                 <p
-                                    key={`${index}-${para}`}
+                                    key={`${index}-${paragraph}`}
                                     className="intro-about__desc"
                                 >
-                                    {para}
+                                    {paragraph}
                                 </p>
                             ))}
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
     );
-}
+};
+
 export default IntroAbout;
