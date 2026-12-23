@@ -40,7 +40,7 @@
         width: 100%;
         min-height: 320px;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: $radius-sm;
         background-color: var(--color-surface);
 
         img {

@@ -20,8 +20,6 @@ const VideoBanner = ({ content }) => {
         showControls = true,
     } = content;
 
-    console.log("video",videoUrl)
-
     const handlePlayPause = async () => {
         const video = videoRef.current;
 

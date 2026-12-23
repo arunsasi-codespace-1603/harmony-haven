@@ -11,6 +11,7 @@ import SectionOverview from "../../components/ui/SectionOverview/SectionOverview
 import SectionHeroImages from "../../components/ui/SectionHeroImage/SectionHeroImage";
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Bookings from "../../components/sections/Booking/Booking";
+import ServiceInformation from "../../components/sections/service-details/ServiceInformation/ServiceInformation";
 
 const ServiceDetails = () => {
     const { slug } = useParams();
@@ -81,7 +82,7 @@ const ServiceDetails = () => {
     }
 
     const { sections = {} } = page;
-
+    console.log(sections)
     return (
         <main className="service-details">
             <div className="page-container">
@@ -89,15 +90,26 @@ const ServiceDetails = () => {
                 <SectionHeroImages
                     content={sections.hero}
                 />
+
                 <SectionOverview
                     content={sections.overview}
                 />
+
+                <ServiceInformation
+                    content={sections.information}
+                />
+
                 <ServiceBenefits
                     content={sections.benefits}
                 />
-                <VideoBanner content={sections.videoBanner} />
+
+                <VideoBanner
+                    content={sections.videoBanner}
+                />
 
                 <Bookings />
+
+
 
             </div>
         </main>
