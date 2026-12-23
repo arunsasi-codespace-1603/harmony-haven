@@ -112,3 +112,15 @@ export const getPageContent = async (pageId) => {
 
     return response.json();
 };
+
+export const getDetailsPage = async (pageSlug) => {
+    const response = await fetch(
+        `${BASE_URL}/pages/${pageSlug}`
+    );
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ${pageSlug} page`);
+    }
+
+    return response.json();
+};

@@ -2,7 +2,7 @@
 @use "../../../styles/abstracts/variables" as *;
 
 .support-programs {
-    padding: $spacing-8 0;
+    position: relative;
 
     &__layout {
         display: flex;
@@ -67,8 +67,6 @@
     }
 
     @media (min-width: $breakpoint-desktop) {
-        padding: calc($spacing-8 * 1.25) 0;
-
         &__grid {
             grid-template-columns: repeat(4, minmax(0, 1fr));
         }

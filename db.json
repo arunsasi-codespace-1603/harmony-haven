@@ -16,19 +16,13 @@
                 "id": 2,
                 "slug": "services",
                 "label": "Services",
-                "path": "/"
+                "path": "/services"
             },
             {
                 "id": 3,
-                "slug": "our-team",
-                "label": "Our Team",
-                "path": "/"
-            },
-            {
-                "id": 4,
                 "slug": "contact",
                 "label": "Contact",
-                "path": "/"
+                "path": "/contact"
             }
         ],
         "contact": {
@@ -235,10 +229,13 @@
     ],
     "videoBanners": [
         {
-            "id": 1,
             "page": "homepage",
             "position": "hero",
-            "videoUrl": "/video/video-banner-1.mp4"
+            "title": "Growing through understanding and connection.",
+            "videoUrl": "/video/video-banner-1.mp4",
+            "posterImage": "/images/service-details/teen-support/video-poster.jpg",
+            "videoAlt": "An introduction to teen support and emotional well-being",
+            "showControls": true
         }
     ],
     "footer-menu": [
@@ -471,41 +468,345 @@
                             "icon": "ShieldCheck"
                         }
                     ]
+                },
+                "wellnessGallery": {
+                    "id": "services-wellness-gallery",
+                    "tagLine": "Moments of Well-being",
+                    "title": "Small moments, meaningful change.",
+                    "description": "Explore the everyday moments, meaningful connections, and peaceful spaces that inspire emotional well-being.",
+                    "items": [
+                        {
+                            "id": "mindfulness",
+                            "title": "Mindfulness",
+                            "image": "/images/programs/couple.jpeg",
+                            "imageAlt": "A peaceful moment of mindfulness in nature",
+                            "category": "Self-care"
+                        },
+                        {
+                            "id": "supportive-connections",
+                            "title": "Supportive Connections",
+                            "image": "/images/programs/family.jpeg",
+                            "imageAlt": "Two people sharing a supportive conversation",
+                            "category": "Relationships"
+                        },
+                        {
+                            "id": "peaceful-spaces",
+                            "title": "Peaceful Spaces",
+                            "image": "/images/programs/individual.jpeg",
+                            "imageAlt": "A calming interior with natural light and comfortable seating",
+                            "category": "Wellness"
+                        },
+                        {
+                            "id": "everyday-wellness",
+                            "title": "Everyday Wellness",
+                            "image": "/images/programs/teen.jpeg",
+                            "imageAlt": "A warm cup of tea in a quiet morning setting",
+                            "category": "Self-care"
+                        },
+                        {
+                            "id": "family-connections",
+                            "title": "Family Connections",
+                            "image": "/images/page-services/gallery/family-connections.jpg",
+                            "imageAlt": "Family members spending meaningful time together",
+                            "category": "Family"
+                        },
+                        {
+                            "id": "personal-growth",
+                            "title": "Personal Growth",
+                            "image": "/images/page-services/gallery/personal-growth.jpg",
+                            "imageAlt": "A person enjoying a quiet reflective moment outdoors",
+                            "category": "Well-being"
+                        }
+                    ]
                 }
             }
         },
         {
             "id": "services",
-            "title": "Our Services",
+            "title": "Services",
             "sections": {
-                "hero": {
-                    "tagline": "How We Help",
-                    "title": "Support for every step of your journey.",
-                    "description": "Explore compassionate resources and support for your mental well-being."
+                "videoBanner": {
+                    "id": "services-video-banner",
+                    "videoUrl": "/video/video-banner-1.mp4",
+                    "posterImage": "/images/page-service/video-poster.jpg",
+                    "tagLine": "Your Well-being Matters",
+                    "title": "Every journey deserves understanding.",
+                    "description": "Discover compassionate support for yourself, your relationships, and your family.",
+                    "buttonText": "Explore Our Services",
+                    "buttonPath": "#our-services",
+                    "isActive": true
                 },
-                "serviceList": {
-                    "tagline": "Our Services",
-                    "title": "Find the support that's right for you.",
+                "hero": {
+                    "id": "services-hero",
+                    "imageUrl": "/images/page-service/page-service.jpg",
+                    "imageAlt": "A peaceful and welcoming space for mental well-being",
+                    "tagLine": "How We Can Help",
+                    "title": "Support for every stage of your journey.",
+                    "description": "Find guidance, understanding, and support that meets your needs."
+                },
+                "overview": {
+                    "tagLine": "Our Approach",
+                    "title": "A safe space to feel heard, understood, and supported.",
+                    "sectionTitle": "Your well-being is personal. Your support should be too.",
+                    "sectionDescription": [
+                        "Everyone experiences life's challenges differently. Our services are designed to support individuals, teenagers, couples, and families as they navigate challenges and build healthier relationships."
+                    ]
+                },
+                "resources": {
+                    "id": "mental-health-resources",
+                    "tagLine": "Our Services",
+                    "title": "Care that meets you where you are.",
+                    "description": "Explore our services and find the support that best fits your needs.",
                     "items": [
                         {
-                            "id": "counselling",
-                            "title": "Counselling Support",
-                            "description": "A supportive space to explore your thoughts, emotions and challenges.",
-                            "icon": "MessagesSquare"
+                            "id": "teen-support",
+                            "title": "Teen Support",
+                            "description": "A supportive space for teenagers to navigate emotional challenges, build confidence, and develop healthy coping skills.",
+                            "image": "/images/programs/teen.jpeg",
+                            "imageAlt": "A teenager in a calm and supportive environment",
+                            "path": "/services/teen-support",
+                            "pathText": "Explore service"
                         },
                         {
-                            "id": "awareness",
-                            "title": "Mental Health Awareness",
-                            "description": "Accessible information to help you better understand mental health.",
-                            "icon": "BookOpen"
+                            "id": "couple-care",
+                            "title": "Couple Care",
+                            "description": "Helping couples improve communication, strengthen their connection, and work through relationship challenges.",
+                            "image": "/images/programs/couple.jpeg",
+                            "imageAlt": "A couple sharing a thoughtful conversation",
+                            "path": "/services/couple-care",
+                            "pathText": "Explore service"
                         },
                         {
-                            "id": "community",
-                            "title": "Community Support",
-                            "description": "Opportunities to connect with people who understand your experiences.",
+                            "id": "individual-counselling",
+                            "title": "Individual Counselling",
+                            "description": "A supportive space to explore personal challenges, understand emotions, and work towards emotional well-being.",
+                            "image": "/images/programs/individual.jpeg",
+                            "imageAlt": "An individual in a peaceful counselling environment",
+                            "path": "/services/individual-counselling",
+                            "pathText": "Explore service"
+                        },
+                        {
+                            "id": "family-wellness",
+                            "title": "Family Wellness",
+                            "description": "Helping families strengthen relationships, improve communication, and navigate challenges together.",
+                            "image": "/images/programs/family.jpeg",
+                            "imageAlt": "Family members connecting in a welcoming environment",
+                            "path": "/services/family-wellness",
+                            "pathText": "Explore service"
+                        }
+                    ]
+                },
+                "cta": {
+                    "id": "services-cta",
+                    "tagLine": "Take the First Step",
+                    "title": "You don't have to navigate everything alone.",
+                    "description": "Find the support that feels right for you and take a step towards well-being.",
+                    "buttonText": "Get in Touch",
+                    "buttonPath": "/contact"
+                }
+            }
+        },
+        {
+            "id": "contact",
+            "title": "contact",
+            "sections": {
+                "hero": {
+                    "id": "services-hero",
+                    "imageUrl": "/images/page-service/page-service.jpg",
+                    "imageAlt": "A peaceful and welcoming space for mental well-being",
+                    "tagLine": "How We Can Help",
+                    "title": "Support for every stage of your journey.",
+                    "description": "Find guidance, understanding, and support that meets your needs."
+                },
+                "contactInfo": {
+                    "id": "contact-information",
+                    "items": [
+                        {
+                            "id": "general-enquiries",
+                            "title": "Contact us",
+                            "label": "Email",
+                            "email": "info@harmonyhaven.org",
+                            "description": "Ask us about becoming a client, partner, or sponsors."
+                        },
+                        {
+                            "id": "donations",
+                            "title": "Donations",
+                            "label": "Email",
+                            "email": "donations@harmonyhaven.org",
+                            "description": "Get in touch with us to learn more about supporting our work."
+                        }
+                    ]
+                },
+                "socialMedia": {
+                    "title": "Follow us",
+                    "location": "Thrissur, Kerala",
+                    "items": [
+                        {
+                            "id": "facebook",
+                            "platform": "Facebook",
+                            "url": "https://www.facebook.com/"
+                        },
+                        {
+                            "id": "instagram",
+                            "platform": "Instagram",
+                            "url": "https://www.instagram.com/"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "teen-support",
+            "title": "Teen Support",
+            "slug": "teen-support",
+            "sections": {
+                "hero": {
+                    "id": "hero-image",
+                    "imageUrl": "/images/page-about/hero-1.png"
+                },
+                "overview": {
+                    "tagLine": "Our Story",
+                    "title": "Compassion, awareness, and support for every mind.",
+                    "sectionTitle": "Making mental health awareness accessible to everyone.",
+                    "sectionDescription": [
+                        "We are a team of dedicated individuals committed to breaking the stigma surrounding mental health. Through informative resources, education, and accessible support, we aim to raise awareness, encourage open conversations, and help people find the guidance they need in a safe and inclusive space."
+                    ]
+                },
+                "introduction": {
+                    "id": "teen-support-introduction",
+                    "tagLine": "Understanding Young Minds",
+                    "title": "Every teenager deserves to feel heard.",
+                    "paragraphs": [
+                        "Growing up brings new experiences, changing emotions, and pressures from school, friendships, family, and social life.",
+                        "Teen Support provides a welcoming environment where young people can express themselves, explore their concerns, and discover helpful ways to manage everyday challenges."
+                    ],
+                    "imageUrl": "/images/service-details/teen-support/introduction.jpg",
+                    "imageAlt": "A young person relaxing in a welcoming environment"
+                },
+                "benefits": {
+                    "id": "teen-support-benefits",
+                    "tagLine": "How It Can Help",
+                    "title": "Helping young people grow with confidence.",
+                    "description": "With appropriate support, teenagers can develop a better understanding of themselves and learn practical ways to navigate life's challenges.",
+                    "imageUrl": "/images/programs/teen.jpeg",
+                    "imageAlt": "A supportive conversation in a comfortable counselling room",
+                    "items": [
+                        {
+                            "id": "emotional-awareness",
+                            "title": "Emotional Awareness",
+                            "description": "Recognise feelings and learn constructive ways to express them.",
+                            "icon": "Heart"
+                        },
+                        {
+                            "id": "confidence",
+                            "title": "Confidence and Self-Esteem",
+                            "description": "Explore personal strengths and develop a healthier sense of self.",
+                            "icon": "Sprout"
+                        },
+                        {
+                            "id": "stress-management",
+                            "title": "Managing Everyday Stress",
+                            "description": "Discover practical strategies for dealing with school, relationships, and everyday pressures.",
+                            "icon": "Brain"
+                        },
+                        {
+                            "id": "healthy-relationships",
+                            "title": "Healthy Relationships",
+                            "description": "Develop communication skills and learn about boundaries, respect, and connection.",
                             "icon": "UsersRound"
                         }
                     ]
+                },
+                "highlights": {
+                    "id": "teen-support-highlights",
+                    "tagLine": "Our Approach",
+                    "title": "A space where young people belong.",
+                    "description": "We aim to create a welcoming and age-appropriate environment that respects each young person's experiences and individual needs.",
+                    "items": [
+                        {
+                            "id": "safe-expression",
+                            "title": "Open Expression",
+                            "description": "Encouraging teenagers to share their thoughts and feelings without judgement.",
+                            "icon": "MessageCircle"
+                        },
+                        {
+                            "id": "individual-needs",
+                            "title": "Individual Needs",
+                            "description": "Recognising that every young person's experiences and support needs are different.",
+                            "icon": "HeartHandshake"
+                        },
+                        {
+                            "id": "family-involvement",
+                            "title": "Family Understanding",
+                            "description": "Helping families explore supportive communication when appropriate.",
+                            "icon": "UsersRound"
+                        }
+                    ]
+                },
+                "process": {
+                    "id": "teen-support-process",
+                    "tagLine": "What to Expect",
+                    "title": "Taking the first step together.",
+                    "description": "We begin by understanding the young person's needs and exploring suitable support options.",
+                    "items": [
+                        {
+                            "id": "initial-conversation",
+                            "number": "01",
+                            "title": "Initial Conversation",
+                            "description": "Discuss concerns, expectations, and the type of support being sought."
+                        },
+                        {
+                            "id": "understanding-needs",
+                            "number": "02",
+                            "title": "Understanding Needs",
+                            "description": "Explore individual concerns, preferences, and appropriate next steps."
+                        },
+                        {
+                            "id": "ongoing-support",
+                            "number": "03",
+                            "title": "Ongoing Support",
+                            "description": "Agree on a suitable approach and review progress together."
+                        }
+                    ]
+                },
+                "videoBanner": {
+                    "id": "teen-support-video",
+                    "tagLine": "Every Voice Matters",
+                    "title": "Growing through understanding and connection.",
+                    "videoUrl": "/video/video-banner-1.mp4",
+                    "posterImage": "/images/service-details/teen-support/video-poster.jpg",
+                    "videoAlt": "An introduction to teen support and emotional well-being",
+                    "showControls": true
+                },
+                "faqs": {
+                    "id": "teen-support-faqs",
+                    "tagLine": "Common Questions",
+                    "title": "Frequently asked questions.",
+                    "items": [
+                        {
+                            "id": "who-is-teen-support-for",
+                            "question": "Who is Teen Support for?",
+                            "answer": "Teen Support is intended for teenagers who want help navigating emotions, friendships, school pressures, family relationships, or other everyday challenges."
+                        },
+                        {
+                            "id": "parent-involvement",
+                            "question": "Can parents or guardians be involved?",
+                            "answer": "Parent or guardian involvement depends on the young person's needs, age, applicable consent requirements, and the agreed support approach."
+                        },
+                        {
+                            "id": "confidentiality",
+                            "question": "Will conversations remain private?",
+                            "answer": "Privacy, confidentiality, and any safeguarding exceptions should be explained clearly before support begins."
+                        }
+                    ]
+                },
+                "cta": {
+                    "id": "teen-support-cta",
+                    "tagLine": "A Brighter Path Forward",
+                    "title": "Every young person deserves support.",
+                    "description": "Reach out to explore support options that respect your teenager's needs and experiences.",
+                    "buttonText": "Request a Consultation",
+                    "buttonPath": "/booking"
                 }
             }
         }

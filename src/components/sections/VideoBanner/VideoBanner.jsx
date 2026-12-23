@@ -1,36 +1,46 @@
 
 import "./VideoBanner.scss";
-import { Play, Pause, Volume1, VolumeX } from "lucide-react";
+
 import { useRef, useState } from "react";
+import { Play, Pause, Volume1, VolumeX } from "lucide-react";
 
 const VideoBanner = ({ content }) => {
-    console.log(content)
-    const [isMuted, setIsMuted] = useState(true);
-    const [isPlaying, setIsPlaying] = useState(true);
-    const videoElement = useRef(null);
+    const videoRef = useRef(null);
 
-    // Play or pause video
-    const playPauseVideo = async () => {
-        const video = videoElement.current;
+    const [isMuted, setIsMuted] = useState(true);
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [videoError, setVideoError] = useState(false);
+
+    if (!content) return null;
+
+    const {
+        videoUrl,
+        posterImage,
+        videoAlt,
+        showControls = true,
+    } = content;
+
+    console.log("video",videoUrl)
+
+    const handlePlayPause = async () => {
+        const video = videoRef.current;
 
         if (!video) return;
 
         if (video.paused) {
             try {
                 await video.play();
-                setIsPlaying(true);
             } catch (error) {
-                console.error("Error playing video:", error);
+                console.error("Unable to play video:", error);
+                setIsPlaying(false);
             }
         } else {
             video.pause();
-            setIsPlaying(false);
         }
     };
 
-    // Mute or unmute video
-    const toggleMuteVideo = () => {
-        const video = videoElement.current;
+    const handleMuteToggle = () => {
+        const video = videoRef.current;
 
         if (!video) return;
 
@@ -38,47 +48,81 @@ const VideoBanner = ({ content }) => {
         setIsMuted(video.muted);
     };
 
+    const handleVideoError = () => {
+        setVideoError(true);
+        setIsPlaying(false);
+        console.error("Unable to load video:", videoUrl);
+    };
+
+    if (!videoUrl) return null;
+
     return (
-
         <section className="video-banner">
-            <video
-                ref={videoElement}
-                autoPlay
-                loop
-                muted={isMuted}
-                playsInline
-                controls={false}
-                className="video-banner__media"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-            >
-                <source
-                    src={content.videoUrl}
-                    type="video/mp4"
-                />
-            </video>
-
-            <div className="video-banner__overlay"></div>
-
-            <div className="button-controls">
-                <button
-                    type="button"
-                    className="button-play"
-                    onClick={playPauseVideo}
-                    aria-label={isPlaying ? "Pause video" : "Play video"}
+            {!videoError ? (
+                <video
+                    ref={videoRef}
+                    className="video-banner__media"
+                    autoPlay
+                    loop
+                    muted={isMuted}
+                    playsInline
+                    preload="metadata"
+                    poster={posterImage || undefined}
+                    aria-label={videoAlt || "Wellness video"}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onVolumeChange={(event) =>
+                        setIsMuted(event.currentTarget.muted)
+                    }
+                    onError={handleVideoError}
                 >
-                    {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-                </button>
+                    <source src={videoUrl} type="video/mp4" />
+                    Your browser does not support HTML video.
+                </video>
+            ) : (
+                posterImage && (
+                    <img
+                        className="video-banner__media"
+                        src={posterImage}
+                        alt={videoAlt || ""}
+                    />
+                )
+            )}
 
-                <button
-                    type="button"
-                    className="button-mute"
-                    onClick={toggleMuteVideo}
-                    aria-label={isMuted ? "Unmute video" : "Mute video"}
-                >
-                    {isMuted ? <VolumeX size={18} /> : <Volume1 size={18} />}
-                </button>
-            </div>
+            <div
+                className="video-banner__overlay"
+                aria-hidden="true"
+            />
+
+            {showControls && !videoError && (
+                <div className="button-controls">
+                    <button
+                        type="button"
+                        className="button-play"
+                        onClick={handlePlayPause}
+                        aria-label={isPlaying ? "Pause video" : "Play video"}
+                    >
+                        {isPlaying ? (
+                            <Pause size={18} aria-hidden="true" />
+                        ) : (
+                            <Play size={18} aria-hidden="true" />
+                        )}
+                    </button>
+
+                    <button
+                        type="button"
+                        className="button-mute"
+                        onClick={handleMuteToggle}
+                        aria-label={isMuted ? "Unmute video" : "Mute video"}
+                    >
+                        {isMuted ? (
+                            <VolumeX size={18} aria-hidden="true" />
+                        ) : (
+                            <Volume1 size={18} aria-hidden="true" />
+                        )}
+                    </button>
+                </div>
+            )}
         </section>
     );
 };

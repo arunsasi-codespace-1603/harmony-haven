@@ -3,9 +3,8 @@
 
 
 .about-overview {
-    padding-block-start: clamp(3rem, 6vw, 6rem);
-    padding-block-end: clamp(1.5rem, 4vw, 3rem);
-
+    position: relative;
+    //padding-block-end: clamp(1.5rem, 4vw, 3rem);
 
     &__container {
         margin-inline: auto;
@@ -45,11 +44,5 @@
             grid-template-columns: 1fr;
             gap: 1rem;
         }
-    }
-
-    @media (min-width: $breakpoint-tablet) {
-        padding-block-start: clamp(3rem, 8vw, 8rem);
-        padding-block-end: clamp(1.5rem, 5vw, 6rem);
-
     }
 }

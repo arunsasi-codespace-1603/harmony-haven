@@ -9,7 +9,7 @@ import {
 import AboutHero from "../../components/sections/about/AboutHero/AboutHero";
 import AboutOverView from "../../components/sections/about/AboutOverView/AboutOverView";
 import AboutValues from "../../components/sections/about/AboutValues/AboutValues";
-import HeroBanner from "../../components/sections/HeroBanner/HeroBanner";
+import WellnessGallery from "../../components/sections/about/WellnessGallery/WellnessGallery";
 
 const About = () => {
     const [pageAbout, setPageAbout] = useState(null);
@@ -60,15 +60,16 @@ const About = () => {
     }
 
     const sections = pageAbout.sections ?? {};
+    const imageGallery = pageAbout?.sections?.wellnessGallery?.items ?? [];
 
     return (
         <main className="about-page">
-            <AboutOverView content={sections.overview} />
-
-            <AboutHero content={sections.hero} />
-
-            <AboutValues content={sections.whyChooseUs} />
-
+            <div className="page-container">
+                <AboutHero content={sections.hero} />
+                <AboutOverView content={sections.overview} />
+                <WellnessGallery content={imageGallery} />
+                <AboutValues content={sections.whyChooseUs} />
+            </div>
         </main>
     );
 };

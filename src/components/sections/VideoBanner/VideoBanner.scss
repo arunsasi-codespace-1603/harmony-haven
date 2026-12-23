@@ -2,9 +2,9 @@
 @use "../../../styles/abstracts/variables" as *;
 
 .video-banner {
-    height: clamp(32rem, 100dvh, 60rem);
-    background-color: var(--color-gray-100);
     position: relative;
+    background-color: var(--color-surface-soft);
+    height: clamp(420px, 85vh, 850px);
     overflow: hidden;
 
     &__media {

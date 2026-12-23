@@ -1,15 +1,23 @@
 
 import "./ProgramCard.scss";
+import { Link } from "react-router";
 
 const ProgramCard = ({ content, number }) => {
     if (!content) return null;
 
     const {
-        image,
+        // image,
+        // title,
+        // description,
         title,
         description,
-    } = content;
+        image,
+        imageAlt,
+        path,
+        pathText
 
+    } = content;
+    console.log(path)
     return (
         <article className="program-card">
             {number != null && (
@@ -22,7 +30,7 @@ const ProgramCard = ({ content, number }) => {
                 <div className="program-card__image">
                     <img
                         src={image}
-                        alt={title || "Mental wellness program"}
+                        alt={title || imageAlt || "Mental wellness program"}
                         loading="lazy"
                     />
                 </div>
@@ -39,6 +47,16 @@ const ProgramCard = ({ content, number }) => {
                     <p className="program-card__desc">
                         {description}
                     </p>
+                )}
+                {path && (
+                    <div className="program-card__link">
+                        <Link
+                            to={path}
+                            className="link-hover-line"
+                        >
+                            {pathText}
+                        </Link>
+                    </div>
                 )}
             </div>
         </article>

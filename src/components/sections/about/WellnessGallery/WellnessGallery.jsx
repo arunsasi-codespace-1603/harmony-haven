@@ -1,22 +1,22 @@
 import "./WellnessGallery.scss";
 
-const WellnessGallery = () => {
+const WellnessGallery = ({ content }) => {
+    if (!content) return null;
+    const images = content.slice(0, 4);
     return (
         <section className="wellness">
             <div className="container-fluid">
                 <div className="wellness-gallery">
-                    <div className="wellness-gallery__item">
-                        <img src="https://dummyimage.com/600x800/000/fff" alt="Woman enjoying a peaceful moment outdoors" />
-                    </div>
-                    <div className="wellness-gallery__item">
-                        <img src="https://dummyimage.com/600x800/000/fff" alt="Woman enjoying a peaceful moment outdoors" />
-                    </div>
-                    <div className="wellness-gallery__item">
-                        <img src="https://dummyimage.com/600x800/000/fff" alt="Woman enjoying a peaceful moment outdoors" />
-                    </div>
-                    <div className="wellness-gallery__item">
-                        <img src="https://dummyimage.com/600x800/000/fff" alt="Woman enjoying a peaceful moment outdoors" />
-                    </div>
+                    {images.map((image) => (
+                        <div
+                            key={image.id}
+                            className="wellness-gallery__item">
+                            <img
+                                src={image.image}
+                                alt={image.imageAlt}
+                                loading="lazy" />
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>

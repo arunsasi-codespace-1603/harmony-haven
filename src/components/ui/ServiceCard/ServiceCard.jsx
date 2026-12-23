@@ -16,7 +16,7 @@ const ServicesCard = ({ content }) => {
         path,
         pathText = "More Details",
     } = content;
-
+    console.log("pathi",description);
     // Dynamically get any valid Lucide icon by its name
     const Icon =
         typeof icon === "string" &&

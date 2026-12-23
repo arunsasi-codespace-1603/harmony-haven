@@ -1,0 +1,109 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/mixins" as *;
+
+.booking-section {
+    position: relative;
+    background-color: var(--color-bg);
+
+    &__layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__content {
+        min-width: 0;
+    }
+
+    &__title {
+        max-width: 600px;
+        margin: 0 0 1.25rem;
+        font-size: clamp(2rem, 3.5vw, 3.25rem);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+    }
+
+    &__description {
+
+        margin: 0;
+        color: #6c706b;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    &__box-content {
+        max-width: 520px;
+    }
+
+    &__divider {
+        width: 100%;
+        height: 1px;
+        margin-block: $spacing-4;
+        background-color: #dedbd5;
+    }
+
+    @media(min-width:$breakpoint-tablet) {
+        &__layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 2rem;
+        }
+    }
+
+    @media(min-width:$breakpoint-desktop) {
+        &__layout {
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            gap: 4rem;
+        }
+    }
+}
+
+.booking-form {
+    display: grid;
+    background-color: $color-white;
+    border-radius: $radius-sm;
+
+    &__header,
+    &__body,
+    &__footer {
+        padding: $spacing-5 $spacing-5;
+    }
+
+    &__header {
+        border-bottom: 1px solid $color-mist-grey;
+    }
+
+    &__body {
+        position: relative;
+    }
+
+    &__footer {
+        border-top: 1px solid $color-mist-grey;
+    }
+
+    &__title {
+        margin: 0 0;
+        font-size: clamp(1.5rem, 2.2vw, 1.5rem);
+        font-weight: 500;
+        line-height: $line-height-body;
+    }
+}
+
+.address {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+
+    &__group {
+        display: flex;
+        align-items: center;
+        gap: $spacing-4;
+    }
+
+    &__icon {
+        width: 2rem;
+        height: 2rem;
+        display: flex;
+        align-items: center;
+    }
+}

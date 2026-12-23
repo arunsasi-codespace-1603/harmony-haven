@@ -1,7 +1,6 @@
 @use "../../styles/abstracts/variables" as *;
 
 .section-heading {
-    padding-block: $spacing-8;
     border-top: 1px solid $color-mist-grey;
 
     &__container {
@@ -85,4 +84,12 @@
 .services-card {
     height: 100%;
     border: 1px solid $color-primary;
+}
+
+.page-container {
+    padding-block-start: clamp(3rem, 6vw, 6rem);
+
+    @media (min-width: $breakpoint-tablet) {
+        padding-block-start: clamp(3rem, 8vw, 6rem);
+    }
 }

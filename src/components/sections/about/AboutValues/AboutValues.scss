@@ -5,7 +5,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: clamp(3rem, 6vw, 6rem);
+    // padding-block: clamp(3rem, 6vw, 6rem);
 
     &__layout {
         display: grid;
@@ -16,8 +16,6 @@
         align-self: flex-end;
     }
 
-    // Left column: four cards
-
     &__values {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -27,8 +25,6 @@
         align-content: start;
         align-self: flex-start;
     }
-
-    // Right column: introduction and image
 
     &__content {
         display: flex;

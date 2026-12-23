@@ -2,8 +2,6 @@
 @use "../../../styles/abstracts/variables" as *;
 
 .services-section {
-    padding: 0 0 $spacing-9 0;
-
     &__layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr);

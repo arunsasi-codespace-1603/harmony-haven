@@ -58,9 +58,14 @@
         resize: vertical;
     }
 
+    &__button {
+        display: block;
+    }
+
     &--full {
         grid-column: 1 / -1;
     }
+
 }
 
 @media (max-width: 575px) {
