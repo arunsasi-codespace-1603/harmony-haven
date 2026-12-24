@@ -31,7 +31,7 @@ const Programs = ({ content }) => {
                         {tagline && (
                             <h2
                                 id={titleId}
-                                className="support-programs__title"
+                                className="main-title"
                             >
                                 {tagline}
                             </h2>

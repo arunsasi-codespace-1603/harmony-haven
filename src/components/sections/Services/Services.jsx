@@ -6,7 +6,7 @@ import TagLine from "../../ui/TagLine/TagLine";
 
 const Services = ({ content }) => {
     if (!content) return null;
-
+    console.log(content)
     const {
         eyebrow,
         heading,
@@ -14,7 +14,7 @@ const Services = ({ content }) => {
         image,
         items = [],
     } = content;
-
+    { console.log(items) }
     return (
         <section
             className="services-section section-padding padding-top-0"
@@ -31,7 +31,7 @@ const Services = ({ content }) => {
                         {heading && (
                             <h2
                                 id="services-section-title"
-                                className="services-section__title"
+                                className="main-title"
                             >
                                 {heading}
                             </h2>

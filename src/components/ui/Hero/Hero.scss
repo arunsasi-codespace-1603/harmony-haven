@@ -3,11 +3,12 @@
 
 .hero-area {
     position: relative;
+    padding: 6rem 0 2rem 0;
 
     &__container {
         display: flex;
         flex-direction: column;
-        gap: 2.5rem;
+        gap: 1.5rem;
         min-height: 85dvh;
     }
 
@@ -37,7 +38,7 @@
 
     @media (min-width: $breakpoint-tablet) {
         //padding: $spacing-6 0;
-
+  padding: 4rem 0 2rem 0;
         &__container {
             flex-direction: row;
         }

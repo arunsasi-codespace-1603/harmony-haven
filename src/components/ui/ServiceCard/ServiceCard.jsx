@@ -7,14 +7,19 @@ const DEFAULT_ICON = LucideIcons.Heart;
 
 const ServicesCard = ({ content }) => {
     if (!content) return null;
-
+    console.log(content)
     const {
-        icon,
-        subTitle,
         title,
+        subtitle,
+        icon,
         description,
-        path,
-        pathText = "More Details",
+        cta
+        // icon,
+        // subTitle,
+        // title,
+        // description,
+        // path,
+        // pathText = "More Details",
     } = content;
 
     const Icon =
@@ -35,9 +40,9 @@ const ServicesCard = ({ content }) => {
                 </div>
 
                 <div className="service-item__content">
-                    {subTitle && (
+                    {subtitle && (
                         <p className="service-item__subtitle">
-                            {subTitle}
+                            {subtitle}
                         </p>
                     )}
 
@@ -55,12 +60,12 @@ const ServicesCard = ({ content }) => {
                 </p>
             )}
 
-            {path && (
+            {cta && (
                 <Link
-                    to={path}
+                    to={cta.path}
                     className="link-hover service-item__link"
                 >
-                    {pathText}
+                    {cta.label}
                 </Link>
             )}
         </article>

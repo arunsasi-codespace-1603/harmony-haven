@@ -106,7 +106,7 @@ const Contact = () => {
                         }
 
                         {heading && (
-                            <h2 className="contact__title">
+                            <h2 className="main-title">
                                 {heading}
                             </h2>
                         )}
