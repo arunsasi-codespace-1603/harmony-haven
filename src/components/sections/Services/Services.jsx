@@ -14,7 +14,7 @@ const Services = ({ content }) => {
         image,
         items = [],
     } = content;
-    { console.log(items) }
+
     return (
         <section
             className="services-section section-padding padding-top-0"
