@@ -3,7 +3,7 @@ import "./Navigation.scss";
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { LayoutGridCircles, X } from "lucide-react";
+import { GridLinesHorizontal, X } from "lucide-react";
 
 import { getNavigation } from "../../../services/api";
 
@@ -67,7 +67,7 @@ const Navigation = () => {
                         aria-expanded={isMenuOpen}
                         aria-controls="primary-navigation"
                     >
-                        <LayoutGridCircles size={22} />
+                       <GridLinesHorizontal size={22} />
                     </button>
 
                     <Link

@@ -133,7 +133,7 @@
         flex-grow: 1;
         flex-wrap: wrap;
         font-weight: $font-weight-medium;
-        margin-bottom: $spacing-4;
+        padding-block: $spacing-4;
     }
 
     &__label {
@@ -173,6 +173,12 @@
 
     &__content {
         word-break: break-word;
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        &__heading {
+            padding-top: 0;
+        }
     }
 }
 
