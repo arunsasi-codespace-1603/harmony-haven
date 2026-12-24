@@ -4,10 +4,11 @@ import "./About.scss";
 import { useEffect, useState } from "react";
 import { getPageContent } from "../../services/api";
 
-import AboutHero from "../../components/sections/about/AboutHero/AboutHero";
 import AboutValues from "../../components/sections/about/AboutValues/AboutValues";
 import WellnessGallery from "../../components/sections/about/WellnessGallery/WellnessGallery";
 import SectionOverview from "../../components/ui/SectionOverview/SectionOverview";
+import PageLoading from "../../components/ui/PageLoading/PageLoading";
+import SectionHeroImage from "../../components/ui/SectionHeroImage/SectionHeroImage";
 
 const About = () => {
     const [pageAbout, setPageAbout] = useState(null);
@@ -42,10 +43,9 @@ const About = () => {
     }, []);
 
     if (isLoading) {
+        const pageContent = "Loading content, please wait...";
         return (
-            <main className="about-page" aria-busy="true">
-                <p role="status">Loading About page...</p>
-            </main>
+            <PageLoading content={pageContent} />
         );
     }
 
@@ -66,7 +66,7 @@ const About = () => {
         <main className="about-page">
             <div className="page-container">
                 {sections.hero && (
-                    <AboutHero content={sections.hero} />
+                    <SectionHeroImage content={sections.hero} />
                 )}
 
                 {sections.overview && (

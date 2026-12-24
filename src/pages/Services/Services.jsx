@@ -10,6 +10,7 @@ import SectionHeroImage from "../../components/ui/SectionHeroImage/SectionHeroIm
 import ProgramCard from "../../components/ui/ProgramCard/ProgramCard";
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Booking from "../../components/sections/Booking/Booking";
+import PageLoading from "../../components/ui/PageLoading/PageLoading";
 
 const Services = () => {
     const [pageService, setPageService] = useState(null);
@@ -47,10 +48,9 @@ const Services = () => {
     }
 
     if (!pageService) {
+        const pageContent = "Loading content, please wait...";
         return (
-            <main className="page-container" aria-live="polite">
-                <p>Loading services...</p>
-            </main>
+            <PageLoading content={pageContent} />
         );
     }
 

@@ -1,7 +1,7 @@
 @use "../abstracts/variables" as *;
 
 .section-padding {
-    padding-block: 1rem;
+    padding-block: $spacing-5;
 
     @media (min-width: $breakpoint-tablet) {
         padding-block: $spacing-5;

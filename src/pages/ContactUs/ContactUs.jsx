@@ -7,6 +7,7 @@ import { getPageContent } from "../../services/api";
 
 import Contact from "../../components/sections/Contact/Contact";
 import SectionHeroImage from "../../components/ui/SectionHeroImage/SectionHeroImage";
+import PageLoading from "../../components/ui/PageLoading/PageLoading";
 
 const ContactUs = () => {
     const [pageContact, setPageContact] = useState(null);
@@ -41,10 +42,9 @@ const ContactUs = () => {
     }, []);
 
     if (isLoading) {
+        const pageContent = "Loading content, please wait...";
         return (
-            <main className="contact-page page-container" aria-live="polite">
-                <p>Loading contact page...</p>
-            </main>
+            <PageLoading content={pageContent} />
         );
     }
 

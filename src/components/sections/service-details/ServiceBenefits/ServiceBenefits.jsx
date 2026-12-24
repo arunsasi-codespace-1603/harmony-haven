@@ -6,10 +6,11 @@ const ServiceBenefits = ({ content }) => {
     if (!content) return null;
 
     const {
-        tagLine,
+        eyebrow,
+        tagline,
         title,
         description,
-        imageUrl,
+        image,
         imageAlt,
         items = [],
     } = content;
@@ -26,11 +27,11 @@ const ServiceBenefits = ({ content }) => {
             <div className="container-fluid">
                 <div className="service-benefits__layout">
                     <div className="service-benefits__content">
-                        {tagLine && <TagLine message={tagLine} />}
+                        {eyebrow && <TagLine message={eyebrow} />}
 
-                        {title && (
-                            <h2 className="service-benefits__title">
-                                {title}
+                        {tagline && (
+                            <h2 className="main-title">
+                                {tagline}
                             </h2>
                         )}
 
@@ -68,11 +69,11 @@ const ServiceBenefits = ({ content }) => {
                         )}
                     </div>
 
-                    {imageUrl && (
+                    {image && (
                         <div className="service-benefits__media">
                             <img
                                 className="service-benefits__image"
-                                src={imageUrl}
+                                src={image}
                                 alt={imageAlt || title || "Service benefits"}
                                 loading="lazy"
                             />

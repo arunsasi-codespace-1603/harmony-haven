@@ -11,6 +11,7 @@ import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Programs from "../../components/sections/Programs/Programs";
 import HeroBanner from "../../components/sections/HeroBanner/HeroBanner";
 import Contact from "../../components/sections/Contact/Contact";
+import PageLoading from "../../components/ui/PageLoading/PageLoading";
 
 const Home = () => {
     const [pageContent, setPageContent] = useState(null);
@@ -45,10 +46,9 @@ const Home = () => {
     }, []);
 
     if (isLoading) {
+        const pageContent = "Loading content, please wait...";
         return (
-            <main className="page-loading" aria-busy="true">
-                <p role="status">Loading homepage...</p>
-            </main>
+            <PageLoading content={pageContent} />
         );
     }
 

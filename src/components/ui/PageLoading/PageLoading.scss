@@ -1,0 +1,59 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/mixins" as *;
+
+.page-loading {
+    position: relative;
+
+    &__container {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: $spacing-5;
+    }
+
+    &__title {
+        font-weight: $font-weight-medium;
+        font-size: $font-size-md;
+    }
+}
+
+.loader {
+    --color-1: var(--color-secondary);
+    --color-2: var(--color-primary);
+    --size: 1px;
+
+    width: calc(48 * var(--size));
+    height: calc(48 * var(--size));
+    border: calc(3 * var(--size)) solid var(--color-1);
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+
+    &::after {
+        content: '';
+        box-sizing: border-box;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: calc(56 * var(--size));
+        height: calc(56 * var(--size));
+        border-radius: 50%;
+        border: calc(3 * var(--size)) solid;
+        border-color: var(--color-2) transparent;
+    }
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

@@ -12,6 +12,7 @@ import SectionHeroImages from "../../components/ui/SectionHeroImage/SectionHeroI
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Bookings from "../../components/sections/Booking/Booking";
 import ServiceInformation from "../../components/sections/service-details/ServiceInformation/ServiceInformation";
+import PageLoading from "../../components/ui/PageLoading/PageLoading";
 
 const ServiceDetails = () => {
     const { slug } = useParams();
@@ -61,12 +62,9 @@ const ServiceDetails = () => {
     }, [slug]);
 
     if (loading) {
+        const pageContent = "Loading content, please wait...";
         return (
-            <main className="service-details">
-                <div className="page-container">
-                    <p>Loading service details...</p>
-                </div>
-            </main>
+            <PageLoading content={pageContent} />
         );
     }
 
