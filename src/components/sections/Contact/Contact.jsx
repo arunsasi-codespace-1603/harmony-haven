@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 import TagLine from "../../ui/TagLine/TagLine";
+import PageLoading from "../../ui/PageLoading/PageLoading";
 import { getContactSection } from "../../../services/api";
 
 const contactFields = [
@@ -67,12 +68,9 @@ const Contact = () => {
     }, []);
 
     if (isLoading) {
+        const pageContent = "Loading content, please wait...";
         return (
-            <section className="contact" aria-busy="true">
-                <div className="container">
-                    <p role="status">Loading contact content...</p>
-                </div>
-            </section>
+            <PageLoading content={pageContent} />
         );
     }
 

@@ -40,6 +40,30 @@
         }
     }
 
+    &__page {
+        position: absolute;
+        left: 50%;
+        bottom: $spacing-2;
+        border-radius: $radius-xs;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 200px;
+        padding: $spacing-4;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        text-align: center;
+        z-index: 10;
+    }
+
+    &__caption {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-medium;
+        color: $color-white;
+    }
+
     @media (min-width: $breakpoint-tablet) {
         &__image {
             height: clamp(240px, 60svh, 600px);

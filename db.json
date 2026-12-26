@@ -2,7 +2,8 @@
     "navigation": {
         "brand": {
             "id": 1,
-            "image": "/images/logo/logo-small.svg",
+             "image": "/images/logo/logo.png",
+           
             "name": "Harmony Haven"
         },
         "menus": [

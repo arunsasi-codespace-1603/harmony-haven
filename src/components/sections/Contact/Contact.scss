@@ -57,7 +57,7 @@
     @media (max-width: 575px) {
         &__container {
             gap: $spacing-5;
-            padding: $spacing-4;
+            padding: $spacing-4 0;
             border-radius: 8px;
         }
 

@@ -7,8 +7,6 @@ const SectionHeroImage = ({ content }) => {
         imageAlt,
         eyebrow
     } = content;
-
-    console.log(content)
     return (
         <section className="section-hero-image">
             <div className="container-fluid">
@@ -17,6 +15,11 @@ const SectionHeroImage = ({ content }) => {
                         src={image}
                         alt={imageAlt || eyebrow}
                         loading="lazy" />
+                    {/* <div className="section-hero-image__page">
+                        <h2 className="section-hero-image__caption">
+                            About
+                        </h2>
+                    </div> */}
                 </div>
             </div>
         </section>
