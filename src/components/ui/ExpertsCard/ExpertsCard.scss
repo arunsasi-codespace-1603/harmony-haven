@@ -3,40 +3,84 @@
 
 .experts-card {
     position: relative;
+    padding: $spacing-4;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: $radius-sm;
+    background-color: $color-white;
+    transition:
+        border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 
     &__image {
         position: relative;
-        border-radius: $radius-sm;
         overflow: hidden;
+        border-radius: $radius-xs;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            transform: scale(1);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
     }
 
     &__nav {
         position: absolute;
+        right: $spacing-3;
         bottom: $spacing-3;
         left: $spacing-3;
-        width: calc(100% - ($spacing-3 * 2));
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $spacing-3;
+
+        padding: $spacing-3;
         background-color: $color-white;
         border-radius: $radius-xs;
-        padding: $spacing-2;
+    }
+
+    &__nav-left {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    &__nav-right {
+        flex: 0 0 auto;
     }
 
     &__title {
-        font-size: $font-size-lg;
+        margin-bottom: $spacing-1;
+        font-size: $font-size-md;
         font-weight: $font-weight-medium;
-        margin-bottom: $spacing-2;
     }
 
     &__role {
-        font-size: $font-size-sm;
         color: var(--color-text-muted);
+        font-size: $font-size-sm;
         font-style: italic;
     }
 
     &__content {
-        padding: $spacing-3 0;
         display: flex;
         flex-direction: column;
         gap: $spacing-3;
+        padding-top: $spacing-4;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: rgba(0, 0, 0, 0.12);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+
+            .experts-card__image img {
+                transform: scale(1.06);
+            }
+        }
     }
 }
 
@@ -45,23 +89,25 @@
     flex-direction: column;
     gap: $spacing-3;
 
+    font-size: $font-size-sm;
+    line-height: $line-height-body;
+
     &__label {
-        font-size: $font-size-sm;
         color: var(--color-text-muted);
+        font-size: $font-size-sm;
     }
 
     &__container {
         display: flex;
-        flex-direction: row;
         flex-wrap: wrap;
         gap: $spacing-3;
     }
 
     &__tag {
-        font-size: $font-size-sm;
-        background-color: $color-primary-light;
         padding: $spacing-2;
+        background-color: $color-primary-light;
         border-radius: $radius-xs;
+        font-size: $font-size-sm;
     }
 }
 
@@ -74,5 +120,13 @@
 
     &--offline {
         color: $color-error;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experts-card,
+    .experts-card__image img {
+        transition: none;
     }
 }

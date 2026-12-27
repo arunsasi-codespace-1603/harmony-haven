@@ -1,0 +1,7 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.featured-experts {
+    position: relative;
+    background-color: $color-pale-sage;
+}

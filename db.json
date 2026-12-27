@@ -180,7 +180,7 @@
                             "description": "Our compassionate team is here to listen and guide you.",
                             "cta": {
                                 "label": "Talk to Experts",
-                                "path": "/team"
+                                "path": "/experts"
                             }
                         }
                     }
@@ -455,10 +455,20 @@
                         }
                     ]
                 },
+                "teams": {
+                    "id": "teamst-overview",
+                    "eyebrow": "Our Professionals",
+                    "tagline": "Compassion, awareness, and support for every mind.",
+                    "heading": "Meet the people behind your care.",
+                    "description": [
+                        "Our experienced team is here to help you navigate life's challenges with understanding and compassion."
+                    ]
+                },
                 "featuredExpertIds": [
                     "expert-1",
                     "expert-2",
-                    "expert-3"
+                    "expert-3",
+                    "expert-4"
                 ]
             }
         },
@@ -632,61 +642,11 @@
                     "eyebrow": "Our Professionals",
                     "heading": "Meet the people behind your care.",
                     "description": "Our experienced team is here to help you navigate life's challenges with understanding and compassion.",
-                    "profiles": [
-                        {
-                            "id": "expert-1",
-                            "name": "Arun",
-                            "role": "Clinical Psychologist",
-                            "image": "/images/experts/exp-1.jpg",
-                            "imageAlt": "Portrait of Arun, Clinical Psychologist",
-                            "expertise": [
-                                "Anxiety Support",
-                                "Emotional Well-being"
-                            ],
-                            "email": "info@harmonyhaven.org",
-                            "socialMedia": {
-                                "instagram": "",
-                                "linkedin": ""
-                            },
-                            "description": "Providing compassionate guidance to help individuals improve their emotional well-being.",
-                            "availability": false
-                        },
-                        {
-                            "id": "expert-2",
-                            "name": "Expert Name",
-                            "role": "Wellness Therapist",
-                            "image": "/images/experts/exp-2.jpg",
-                            "imageAlt": "Portrait of a wellness therapist",
-                            "expertise": [
-                                "Stress Management",
-                                "Personal Growth"
-                            ],
-                            "email": "info@harmonyhaven.org",
-                            "socialMedia": {
-                                "instagram": "",
-                                "linkedin": ""
-                            },
-                            "description": "Helping individuals develop healthy coping strategies and build emotional resilience.",
-                            "availability": true
-                        },
-                        {
-                            "id": "expert-3",
-                            "name": "Expert Name",
-                            "role": "Wellness Therapist",
-                            "image": "/images/experts/exp-3.jpg",
-                            "imageAlt": "Portrait of a wellness therapist",
-                            "expertise": [
-                                "Stress Management",
-                                "Personal Growth"
-                            ],
-                            "email": "info@harmonyhaven.org",
-                            "socialMedia": {
-                                "instagram": "",
-                                "linkedin": ""
-                            },
-                            "description": "Helping individuals develop healthy coping strategies and build emotional resilience.",
-                            "availability": true
-                        }
+                    "expertIds": [
+                        "expert-1",
+                        "expert-2",
+                        "expert-3",
+                        "expert-4"
                     ]
                 }
             }
@@ -960,7 +920,7 @@
             "id": "expert-1",
             "name": "Arun",
             "role": "Clinical Psychologist",
-            "image": "/images/experts/expert-1.jpg",
+            "image": "/images/experts/exp-1.jpg",
             "imageAlt": "Portrait of a clinical psychologist",
             "expertise": [
                 "Anxiety Support",
@@ -975,7 +935,7 @@
             "id": "expert-2",
             "name": "Expert Name",
             "role": "Wellness Therapist",
-            "image": "/images/experts/expert-2.jpg",
+            "image": "/images/experts/exp-2.jpg",
             "imageAlt": "Portrait of a wellness therapist",
             "expertise": [
                 "Stress Management",
@@ -990,7 +950,22 @@
             "id": "expert-3",
             "name": "Expert Name",
             "role": "Family Counsellor",
-            "image": "/images/experts/expert-3.jpg",
+            "image": "/images/experts/exp-3.jpg",
+            "imageAlt": "Portrait of a family counsellor",
+            "expertise": [
+                "Family Relationships",
+                "Communication"
+            ],
+            "email": "info@harmonyhaven.org",
+            "availability": "Available",
+            "description": "Supporting families through life's challenges.",
+            "featured": true
+        },
+        {
+            "id": "expert-4",
+            "name": "Expert Name",
+            "role": "Family Counsellor",
+            "image": "/images/experts/exp-4.jpg",
             "imageAlt": "Portrait of a family counsellor",
             "expertise": [
                 "Family Relationships",
