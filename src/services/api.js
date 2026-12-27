@@ -1,92 +1,77 @@
 // const BASE_URL = "https://harmony-haven-api.onrender.com";
-const BASE_URL = "http://localhost:3001";
-// Fetch Navigation
-export const getNavigation = async () => {
-    const response = await fetch(`${BASE_URL}/navigation`);
+
+const BASE_URL = process.env.PUBLIC_URL || "";
+const DB_URL = `${BASE_URL}/db.json`;
+
+// Fetch the complete static database
+const fetchDatabase = async (options = {}) => {
+    const response = await fetch(DB_URL, options);
 
     if (!response.ok) {
-        throw new Error("Failed to fetch content");
+        throw new Error(
+            `Failed to fetch database: ${response.status}`
+        );
     }
 
-    const data = await response.json();
+    return response.json();
+};
 
-    return data;
+// Fetch Navigation
+export const getNavigation = async (options = {}) => {
+    const data = await fetchDatabase(options);
+    return data.navigation ?? null;
 };
 
 // Fetch Footer
-export const getFooter = async () => {
-    const response = await fetch(`${BASE_URL}/footer`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch data");
-    }
-
-    return response.json();
-}
+export const getFooter = async (options = {}) => {
+    const data = await fetchDatabase(options);
+    return data.footer ?? null;
+};
 
 // Fetch Pages
-export const getPageContent = async (pageId) => {
-    const response = await fetch(
-        `${BASE_URL}/pages/${pageId}`
+export const getPageContent = async (pageId, options = {}) => {
+    const data = await fetchDatabase(options);
+
+    return (
+        data.pages?.find(
+            (page) => page.id === pageId || page.slug === pageId
+        ) ?? null
     );
-
-    if (!response.ok) {
-        throw new Error(`Failed to fetch ${pageId} page`);
-    }
-
-    return response.json();
 };
 
-// Fetch contsct section
+// Fetch Contact Section
 export const getContactSection = async (sectionId, options = {}) => {
-    const response = await fetch(
-        `${BASE_URL}/sections/${sectionId}`,
-        options
+    const data = await fetchDatabase(options);
+
+    return (
+        data.sections?.find(
+            (section) => section.id === sectionId
+        ) ?? null
     );
-
-    if (!response.ok) {
-        throw new Error(`Failed to fetch section: ${sectionId}`);
-    }
-
-    return response.json();
 };
 
-
-export const getDetailsPage = async (pageSlug) => {
-    const response = await fetch(
-        `${BASE_URL}/pages/${pageSlug}`
-    );
-
-    if (!response.ok) {
-        throw new Error(`Failed to fetch ${pageSlug} page`);
-    }
-
-    return response.json();
+// Fetch Details Page
+export const getDetailsPage = async (pageSlug, options = {}) => {
+    return getPageContent(pageSlug, options);
 };
 
-// Fetch experts
+// Fetch Experts
 export const getExperts = async (options = {}) => {
-    const response = await fetch(`${BASE_URL}/experts`, options);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch experts");
-    }
-
-    return response.json();
+    const data = await fetchDatabase(options);
+    return data.experts ?? [];
 };
 
-export const getExpertsByIds = async (expertIds = []) => {
-    const response = await fetch(`${BASE_URL}/experts`);
+// Fetch Experts by IDs
+export const getExpertsByIds = async (
+    expertIds = [],
+    options = {}
+) => {
+    const experts = await getExperts(options);
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch experts");
-    }
-
-    const experts = await response.json();
-
-    const featuredExperts = experts.filter((expert) =>
-        expertIds.includes(expert.id)
-    );
-
-    return featuredExperts;
+    // Preserve the order of IDs specified in db.json
+    return expertIds
+        .map((id) =>
+            experts.find((expert) => expert.id === id)
+        )
+        .filter(Boolean);
 };
