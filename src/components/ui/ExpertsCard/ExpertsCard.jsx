@@ -9,8 +9,6 @@ const ExpertsCard = ({ content }) => {
         image,
         imageAlt,
         expertise,
-        email,
-        socialMedia,
         description,
         availability
     } = content;
