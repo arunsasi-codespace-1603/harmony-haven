@@ -2,7 +2,7 @@
 import "./Navigation.scss";
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { GridLinesHorizontal, X } from "lucide-react";
 
 import { getNavigation } from "../../../services/api";
@@ -35,41 +35,55 @@ const Navigation = () => {
         };
     }, []);
 
-    const toggleMenu = () => {
-        setIsMenuOpen((prev) => !prev);
-    };
-
     const closeMenu = () => {
         setIsMenuOpen(false);
     };
 
+    const toggleMenu = () => {
+        setIsMenuOpen((prev) => !prev);
+    };
+
     const brand = navigation?.brand;
+
     const menus = Array.isArray(navigation?.menus)
         ? navigation.menus
         : [];
+
     const ctaButton = navigation?.cta;
+
+    const getLinkClass = ({ isActive }) =>
+        `${isActive ? " link-hover" : "navigation-menu__link link-hover-line"}`;
 
     return (
         <header
-            className={`navigation ${isMenuOpen ? "menubar-open" : ""
-                }`}
+            className={`navigation${isMenuOpen ? " menubar-open" : ""}`}
         >
             <div className="container-fluid">
                 <nav
                     className="navigation__container"
                     aria-label="Main navigation"
                 >
+                    {/* Mobile menu toggle */}
                     <button
                         type="button"
                         className="navigation__toggler"
                         onClick={toggleMenu}
-                        aria-label={isMenuOpen ? "Menu open" : "Open navigation menu"}
+                        aria-label={
+                            isMenuOpen
+                                ? "Close navigation menu"
+                                : "Open navigation menu"
+                        }
                         aria-expanded={isMenuOpen}
                         aria-controls="primary-navigation"
                     >
-                       <GridLinesHorizontal size={22} />
+                        {isMenuOpen ? (
+                            <X size={22} />
+                        ) : (
+                            <GridLinesHorizontal size={22} />
+                        )}
                     </button>
 
+                    {/* Brand logo */}
                     <Link
                         to="/"
                         className="navigation__logo"
@@ -79,13 +93,11 @@ const Navigation = () => {
                         {brand?.image && (
                             <img
                                 src={brand.image}
-                                alt={brand.name ?? "Harmony Haven"}
-                                width="160"
-                                height="48"
-                            />
+                                alt={brand.name ?? "Harmony Haven"} />
                         )}
                     </Link>
 
+                    {/* Navigation menu */}
                     <div
                         id="primary-navigation"
                         className="navigation-menu"
@@ -107,18 +119,20 @@ const Navigation = () => {
                                     key={id ?? slug ?? path}
                                     className="navigation-menu__item"
                                 >
-                                    <Link
+                                    <NavLink
                                         to={path || "/"}
-                                        className="link-hover-line"
+                                        end={path === "/"}
+                                        className={getLinkClass}
                                         onClick={closeMenu}
                                     >
                                         {label}
-                                    </Link>
+                                    </NavLink>
                                 </li>
                             ))}
                         </ul>
                     </div>
 
+                    {/* Call-to-action button */}
                     {ctaButton && (
                         <div className="navigation__actions">
                             <Link

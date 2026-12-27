@@ -124,6 +124,10 @@
         list-style: none;
     }
 
+    &__link {
+        color: var(--color-primary);
+    }
+
     @media (max-width: #{$breakpoint-tablet - 0.02px}) {
         position: fixed;
         inset: 0;
