@@ -176,7 +176,7 @@
                         "backgroundImageAlt": "A calm and welcoming wellness environment",
                         "card": {
                             "icon": "Heart",
-                            "title": "Dedicated Team",
+                            "title": "We are here to assist you",
                             "description": "Our compassionate team is here to listen and guide you.",
                             "cta": {
                                 "label": "Talk to Experts",
@@ -631,7 +631,7 @@
             "sections": {
                 "hero": {
                     "id": "our-team-hero",
-                    "image": "/images/page-contact/hero-banner.png",
+                    "image": "/images/expert/exp-banner.png",
                     "imageAlt": "A peaceful and welcoming space for mental well-being",
                     "eyebrow": "Meet Our Team",
                     "tagline": "Compassionate experts, here for you.",

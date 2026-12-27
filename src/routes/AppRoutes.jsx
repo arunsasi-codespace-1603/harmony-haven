@@ -6,9 +6,13 @@ import Services from "../pages/Services/Services";
 import ContactUs from "../pages/ContactUs/ContactUs";
 import ServiceDetails from "../pages/ServiceDetails/ServiceDetails";
 import Experts from "../pages/Experts/Experts";
+import ScrollToTop from "../components/utils/ScrollToTop/ScrollToTop";
+import NotFound from "../pages/NotFound/NotFound";
 const AppRoutes = () => {
     return (
         <BrowserRouter>
+            <ScrollToTop />
+
             <Routes>
                 <Route element={<MainLayout />} >
                     <Route path="/" element={<Home />} />
@@ -17,6 +21,7 @@ const AppRoutes = () => {
                     <Route path="/contact" element={<ContactUs />} />
                     <Route path="/experts" element={<Experts />} />
                     <Route path="/services/:slug" element={<ServiceDetails />} />
+                    <Route path="*" element={<NotFound />} />
                 </Route>
             </Routes>
         </BrowserRouter>

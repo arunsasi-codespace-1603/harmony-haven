@@ -1,0 +1,36 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.empty-state {
+    position: relative;
+
+    &__container {
+        width: 100%;
+        max-width: 500px;
+        margin: auto;
+        min-height: 80dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__content {
+        position: relative;
+        text-align: center;
+        font-size: $font-size-sm;
+        color: var(--color-text-muted);
+    }
+
+    &__title,
+    &__desc {
+        margin-bottom: $spacing-4;
+    }
+
+    &__code {
+        font-size: $font-size-lg;
+        margin-bottom: $spacing-4;
+        color: $color-text;
+        display: block;
+    }
+}

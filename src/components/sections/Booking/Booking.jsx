@@ -33,7 +33,7 @@ const Booking = () => {
                                             <Mail size={18} />
                                         </div>
                                         <div className="address__label">
-                                            themesflat@gmail.com
+                                            support@harmonyhaven.com
                                         </div>
                                     </div>
 
@@ -42,7 +42,7 @@ const Booking = () => {
                                             <PhoneCall size={18} />
                                         </div>
                                         <div className="address__label">
-                                            1-333-345-6868
+                                            +91 98765 43210
                                         </div>
                                     </div>
 
@@ -51,7 +51,8 @@ const Booking = () => {
                                             <MapPin size={18} />
                                         </div>
                                         <div className="address__label">
-                                            101 E 129th St, East Chicago, IN 46312, US
+                                            <h5 className="address__title">Harmony Haven Wellness Centre</h5>
+                                            Kochi, Kerala, India
                                         </div>
                                     </div>
                                 </div>

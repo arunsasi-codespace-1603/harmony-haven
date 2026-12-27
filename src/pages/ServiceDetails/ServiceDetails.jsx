@@ -7,45 +7,49 @@ import { useParams } from "react-router";
 import { getDetailsPage } from "../../services/api";
 
 import ServiceBenefits from "../../components/sections/service-details/ServiceBenefits/ServiceBenefits";
-import SectionOverview from "../../components/ui/SectionOverview/SectionOverview";
-import SectionHeroImages from "../../components/ui/SectionHeroImage/SectionHeroImage";
+import ServiceInformation from "../../components/sections/service-details/ServiceInformation/ServiceInformation";
 import VideoBanner from "../../components/sections/VideoBanner/VideoBanner";
 import Bookings from "../../components/sections/Booking/Booking";
-import ServiceInformation from "../../components/sections/service-details/ServiceInformation/ServiceInformation";
+import SectionOverview from "../../components/ui/SectionOverview/SectionOverview";
+import SectionHeroImages from "../../components/ui/SectionHeroImage/SectionHeroImage";
 import PageLoading from "../../components/ui/PageLoading/PageLoading";
+import EmptyState from "../EmptyState/EmptyState";
 
 const ServiceDetails = () => {
     const { slug } = useParams();
 
     const [page, setPage] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(false);
 
     useEffect(() => {
-        if (!slug) {
-            setError("Service page not found.");
-            setLoading(false);
-            return;
-        }
-
         let isActive = true;
 
         const fetchPage = async () => {
             setLoading(true);
-            setError("");
+            setError(false);
+            setPage(null);
+
+            if (!slug) {
+                setError(true);
+                setLoading(false);
+                return;
+            }
 
             try {
                 const data = await getDetailsPage(slug);
 
-                if (isActive) {
-                    setPage(data);
+                if (!isActive) return;
+
+                if (!data) {
+                    setError(true);
+                    return;
                 }
-            } catch (err) {
+
+                setPage(data);
+            } catch {
                 if (isActive) {
-                    setPage(null);
-                    setError(
-                        err.message || "Unable to load this service page."
-                    );
+                    setError(true);
                 }
             } finally {
                 if (isActive) {
@@ -62,21 +66,18 @@ const ServiceDetails = () => {
     }, [slug]);
 
     if (loading) {
-        const pageContent = "Loading content, please wait...";
-        return (
-            <PageLoading content={pageContent} />
-        );
+        return <PageLoading content="Loading content, please wait..." />;
     }
 
     if (error || !page) {
         return (
-            <main className="service-details">
-                <div className="page-container">
-                    <p role="alert">
-                        {error || "Service page not found."}
-                    </p>
-                </div>
-            </main>
+            <EmptyState
+                content={{
+                    title: "Content Unavailable",
+                    description:
+                        "Sorry, we're updating this page. Please try again later.",
+                }}
+            />
         );
     }
 
