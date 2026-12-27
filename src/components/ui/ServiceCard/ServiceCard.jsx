@@ -7,19 +7,12 @@ const DEFAULT_ICON = LucideIcons.Heart;
 
 const ServicesCard = ({ content }) => {
     if (!content) return null;
-    console.log(content)
     const {
         title,
         subtitle,
         icon,
         description,
         cta
-        // icon,
-        // subTitle,
-        // title,
-        // description,
-        // path,
-        // pathText = "More Details",
     } = content;
 
     const Icon =

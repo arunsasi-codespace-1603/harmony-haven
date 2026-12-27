@@ -2,8 +2,7 @@
     "navigation": {
         "brand": {
             "id": 1,
-             "image": "/images/logo/logo.png",
-           
+            "image": "/images/logo/logo.png",
             "name": "Harmony Haven"
         },
         "menus": [
@@ -21,6 +20,12 @@
             },
             {
                 "id": 3,
+                "slug": "experts",
+                "label": "Experts",
+                "path": "/experts"
+            },
+            {
+                "id": 4,
                 "slug": "contact",
                 "label": "Contact",
                 "path": "/contact"
@@ -449,7 +454,12 @@
                             "category": "Well-being"
                         }
                     ]
-                }
+                },
+                "featuredExpertIds": [
+                    "expert-1",
+                    "expert-2",
+                    "expert-3"
+                ]
             }
         },
         {
@@ -599,6 +609,83 @@
                             "id": "instagram",
                             "platform": "Instagram",
                             "url": "https://www.instagram.com/"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "our-team",
+            "title": "Our Team",
+            "slug": "our-team",
+            "sections": {
+                "hero": {
+                    "id": "our-team-hero",
+                    "image": "/images/page-contact/hero-banner.png",
+                    "imageAlt": "A peaceful and welcoming space for mental well-being",
+                    "eyebrow": "Meet Our Team",
+                    "tagline": "Compassionate experts, here for you.",
+                    "description": "Meet our dedicated professionals, committed to supporting your mental health and well-being."
+                },
+                "experts": {
+                    "id": "experts",
+                    "eyebrow": "Our Professionals",
+                    "heading": "Meet the people behind your care.",
+                    "description": "Our experienced team is here to help you navigate life's challenges with understanding and compassion.",
+                    "profiles": [
+                        {
+                            "id": "expert-1",
+                            "name": "Arun",
+                            "role": "Clinical Psychologist",
+                            "image": "/images/experts/exp-1.jpg",
+                            "imageAlt": "Portrait of Arun, Clinical Psychologist",
+                            "expertise": [
+                                "Anxiety Support",
+                                "Emotional Well-being"
+                            ],
+                            "email": "info@harmonyhaven.org",
+                            "socialMedia": {
+                                "instagram": "",
+                                "linkedin": ""
+                            },
+                            "description": "Providing compassionate guidance to help individuals improve their emotional well-being.",
+                            "availability": false
+                        },
+                        {
+                            "id": "expert-2",
+                            "name": "Expert Name",
+                            "role": "Wellness Therapist",
+                            "image": "/images/experts/exp-2.jpg",
+                            "imageAlt": "Portrait of a wellness therapist",
+                            "expertise": [
+                                "Stress Management",
+                                "Personal Growth"
+                            ],
+                            "email": "info@harmonyhaven.org",
+                            "socialMedia": {
+                                "instagram": "",
+                                "linkedin": ""
+                            },
+                            "description": "Helping individuals develop healthy coping strategies and build emotional resilience.",
+                            "availability": true
+                        },
+                        {
+                            "id": "expert-3",
+                            "name": "Expert Name",
+                            "role": "Wellness Therapist",
+                            "image": "/images/experts/exp-3.jpg",
+                            "imageAlt": "Portrait of a wellness therapist",
+                            "expertise": [
+                                "Stress Management",
+                                "Personal Growth"
+                            ],
+                            "email": "info@harmonyhaven.org",
+                            "socialMedia": {
+                                "instagram": "",
+                                "linkedin": ""
+                            },
+                            "description": "Helping individuals develop healthy coping strategies and build emotional resilience.",
+                            "availability": true
                         }
                     ]
                 }
@@ -866,6 +953,53 @@
             "description": "Have a question or need support? Send us a message. We'd love to hear from you and help you find the right path towards better wellbeing.",
             "image": "/images/contact/contact.jpeg",
             "imageAlt": "A welcoming space for contact and support"
+        }
+    ],
+    "experts": [
+        {
+            "id": "expert-1",
+            "name": "Arun",
+            "role": "Clinical Psychologist",
+            "image": "/images/experts/expert-1.jpg",
+            "imageAlt": "Portrait of a clinical psychologist",
+            "expertise": [
+                "Anxiety Support",
+                "Emotional Well-being"
+            ],
+            "email": "info@harmonyhaven.org",
+            "availability": "Available",
+            "description": "Providing compassionate guidance for emotional well-being.",
+            "featured": true
+        },
+        {
+            "id": "expert-2",
+            "name": "Expert Name",
+            "role": "Wellness Therapist",
+            "image": "/images/experts/expert-2.jpg",
+            "imageAlt": "Portrait of a wellness therapist",
+            "expertise": [
+                "Stress Management",
+                "Personal Growth"
+            ],
+            "email": "info@harmonyhaven.org",
+            "availability": "Available",
+            "description": "Helping people develop healthy coping strategies.",
+            "featured": true
+        },
+        {
+            "id": "expert-3",
+            "name": "Expert Name",
+            "role": "Family Counsellor",
+            "image": "/images/experts/expert-3.jpg",
+            "imageAlt": "Portrait of a family counsellor",
+            "expertise": [
+                "Family Relationships",
+                "Communication"
+            ],
+            "email": "info@harmonyhaven.org",
+            "availability": "Available",
+            "description": "Supporting families through life's challenges.",
+            "featured": true
         }
     ]
 }

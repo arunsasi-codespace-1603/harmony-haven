@@ -1,5 +1,5 @@
-const BASE_URL = "https://harmony-haven-api.onrender.com";
-
+// const BASE_URL = "https://harmony-haven-api.onrender.com";
+const BASE_URL = "http://localhost:3001";
 // Fetch Navigation
 export const getNavigation = async () => {
     const response = await fetch(`${BASE_URL}/navigation`);
@@ -62,4 +62,31 @@ export const getDetailsPage = async (pageSlug) => {
     }
 
     return response.json();
+};
+
+// Fetch experts
+export const getExperts = async (options = {}) => {
+    const response = await fetch(`${BASE_URL}/experts`, options);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch experts");
+    }
+
+    return response.json();
+};
+
+export const getExpertsByIds = async (expertIds = []) => {
+    const response = await fetch(`${BASE_URL}/experts`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch experts");
+    }
+
+    const experts = await response.json();
+
+    const featuredExperts = experts.filter((expert) =>
+        expertIds.includes(expert.id)
+    );
+
+    return featuredExperts;
 };

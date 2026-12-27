@@ -6,7 +6,7 @@ const PageLoading = ({ content }) => {
         <section className="page-loading">
             <div className="container">
                 <div className="page-loading__container">
-                    <span class="loader"></span>
+                    <span className="loader"></span>
                     <h4 className="page-loading__title">
                         {content}
                     </h4>

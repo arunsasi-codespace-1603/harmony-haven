@@ -70,7 +70,7 @@ const ContactUs = () => {
 
                 {contactInfo && (
                     <section
-                        className="contact-info section-padding"
+                        className="contact-info section-padding padding-bottom-0"
                         aria-labelledby="contact-info-title"
                     >
                         <div className="container">

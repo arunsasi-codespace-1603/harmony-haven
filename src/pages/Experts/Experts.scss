@@ -1,0 +1,16 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.experts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-4;
+
+    &__column {
+        min-width: 0;
+    }
+
+    @media (min-width: $breakpoint-tablet) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
